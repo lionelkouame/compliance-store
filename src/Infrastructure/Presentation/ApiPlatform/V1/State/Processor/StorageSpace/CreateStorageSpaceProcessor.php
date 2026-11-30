@@ -31,10 +31,12 @@ final readonly class CreateStorageSpaceProcessor implements ProcessorInterface
 
         Assert::string($data->code);
         Assert::string($data->name);
+        Assert::string($data->description);
 
         $useCaseResponse = $this->useCase->execute(new CreateStorageSpaceRequest(
             code: $data->code,
             name: $data->name,
+            description: $data->description,
         ));
 
         return StorageSpaceOutput::fromReadModel($useCaseResponse->readModel);

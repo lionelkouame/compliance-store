@@ -6,8 +6,9 @@ Accept: application/ld+json
 # Authorization: Bearer {{jwtToken}} — disabled for now, no auth implemented yet
 
 {
-  "code": "EU-WEST-1",
-  "name": "EU West Primary"
+  "code": "EU-WEST-3",
+  "name": "EU West Primary",
+  "description": "Description coucou hibou"
 }
 
 > {%

@@ -13,4 +13,8 @@ final class CreateStorageSpaceInput
 
     #[Assert\NotBlank(message: 'A storage space name is required.')]
     public ?string $name = null;
+
+    #[Assert\NotBlank(message: 'A storage space description is required.')]
+    public ?string $description = null;
+
 }

@@ -25,7 +25,7 @@ final readonly class CheckSystemStatusUseCase implements UseCaseInterface
         private string $version,
     ) {}
 
-    public function execute(UseCaseRequestInterface $registerIdentityDocumentRequest): CheckSystemStatusResponse
+    public function execute(UseCaseRequestInterface $createStorageSpaceDocumentRequest): CheckSystemStatusResponse
     {
         return new CheckSystemStatusResponse(new SystemStatus(
             status: self::STATUS_OK,

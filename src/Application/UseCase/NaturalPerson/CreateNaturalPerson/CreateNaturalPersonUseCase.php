@@ -30,13 +30,13 @@ final readonly class CreateNaturalPersonUseCase implements UseCaseInterface
     /**
      * @throws InvalidValueException when a field breaks a value object invariant
      */
-    public function execute(UseCaseRequestInterface $registerIdentityDocumentRequest): CreateNaturalPersonResponse
+    public function execute(UseCaseRequestInterface $createStorageSpaceDocumentRequest): CreateNaturalPersonResponse
     {
         $naturalPersonId = NaturalPersonId::make($this->generatorUuid->generate());
-        $gender = Gender::fromNullable($registerIdentityDocumentRequest->gender);
-        $firstName = FirstName::make($registerIdentityDocumentRequest->firstName);
-        $lastName = LastName::make($registerIdentityDocumentRequest->lastName);
-        $birthDate = BirthDate::make($registerIdentityDocumentRequest->birthday);
+        $gender = Gender::fromNullable($createStorageSpaceDocumentRequest->gender);
+        $firstName = FirstName::make($createStorageSpaceDocumentRequest->firstName);
+        $lastName = LastName::make($createStorageSpaceDocumentRequest->lastName);
+        $birthDate = BirthDate::make($createStorageSpaceDocumentRequest->birthday);
 
         $naturalPerson = NaturalPerson::create(
             $naturalPersonId,

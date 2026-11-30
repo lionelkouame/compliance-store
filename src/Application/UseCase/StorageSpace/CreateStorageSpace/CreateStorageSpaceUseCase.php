@@ -16,6 +16,7 @@ use App\Domain\Port\Service\GeneratorInterface;
 use App\Domain\ReadModel\StorageSpace\InfosStorageSpace;
 use App\Domain\ValueObject\Shared\Identifier\StorageSpaceId;
 use App\Domain\ValueObject\StorageSpace\StorageSpaceCode;
+use App\Domain\ValueObject\StorageSpace\StorageSpaceDescription;
 use App\Domain\ValueObject\StorageSpace\StorageSpaceName;
 
 /**
@@ -32,11 +33,14 @@ final readonly class CreateStorageSpaceUseCase implements UseCaseInterface
     /**
      * @throws StorageSpaceCodeAlreadyExistsException when the code is already taken
      * @throws InvalidValueException when the code or the name is invalid
+     *
+     * @var CreateStorageSpaceRequest $createStorageSpaceDocumentRequest
      */
-    public function execute(UseCaseRequestInterface $registerIdentityDocumentRequest): CreateStorageSpaceResponse
+    public function execute(UseCaseRequestInterface $createStorageSpaceDocumentRequest): CreateStorageSpaceResponse
     {
-        $code = new StorageSpaceCode($registerIdentityDocumentRequest->code);
-        $name = new StorageSpaceName($registerIdentityDocumentRequest->name);
+        $code = new StorageSpaceCode($createStorageSpaceDocumentRequest->code);
+        $name = new StorageSpaceName($createStorageSpaceDocumentRequest->name);
+        $description = new StorageSpaceDescription($createStorageSpaceDocumentRequest->description);
 
         if (null !== $this->storageSpaces->findByCode($code)) {
             throw StorageSpaceCodeAlreadyExistsException::withCode($code);
@@ -46,6 +50,7 @@ final readonly class CreateStorageSpaceUseCase implements UseCaseInterface
             id: StorageSpaceId::fromString($this->idGenerator->generate()),
             code: $code,
             name: $name,
+            description: $description,
         );
 
         $this->storageSpaces->add($storageSpace);

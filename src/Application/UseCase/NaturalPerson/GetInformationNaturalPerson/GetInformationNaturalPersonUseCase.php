@@ -25,10 +25,10 @@ final readonly class GetInformationNaturalPersonUseCase implements UseCaseInterf
      * @throws NaturalPersonNotFoundException when no natural person has this id
      * @throws InvalidValueException when the identifier is malformed
      */
-    public function execute(UseCaseRequestInterface $registerIdentityDocumentRequest): GetInformationNaturalPersonResponse
+    public function execute(UseCaseRequestInterface $createStorageSpaceDocumentRequest): GetInformationNaturalPersonResponse
     {
         $naturalPerson = $this->naturalPersonRepository->findById(
-            NaturalPersonId::make($registerIdentityDocumentRequest->identifier),
+            NaturalPersonId::make($createStorageSpaceDocumentRequest->identifier),
         );
 
         if (null === $naturalPerson) {

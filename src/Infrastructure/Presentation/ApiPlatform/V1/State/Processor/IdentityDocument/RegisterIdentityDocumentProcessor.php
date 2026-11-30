@@ -26,7 +26,6 @@ final readonly class RegisterIdentityDocumentProcessor implements ProcessorInter
     public function process(mixed $data, Operation $operation, array $uriVariables = [], array $context = []): RegisterIdentityDocumentOutput
     {
         Assert::isInstanceOf($data, RegisterIdentityDocumentInput::class);
-
         $this->validator->validate($data);
 
         Assert::string($data->type);

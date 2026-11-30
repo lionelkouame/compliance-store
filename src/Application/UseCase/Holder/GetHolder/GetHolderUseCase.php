@@ -28,14 +28,14 @@ final readonly class GetHolderUseCase implements UseCaseInterface
     /**
      * @throws HolderNotFoundException quand l'identifiant est malformé ou ne correspond à aucun titulaire
      */
-    public function execute(UseCaseRequestInterface $registerIdentityDocumentRequest): GetHolderResponse
+    public function execute(UseCaseRequestInterface $createStorageSpaceDocumentRequest): GetHolderResponse
     {
         // Un identifiant qui n'est même pas un UUID valide ne peut rien désigner : c'est un « non trouvé » (ADR 0013).
-        if (!$this->idValidator->isValid($registerIdentityDocumentRequest->id)) {
+        if (!$this->idValidator->isValid($createStorageSpaceDocumentRequest->id)) {
             throw new HolderNotFoundException();
         }
 
-        $holder = $this->holders->findById(HolderId::make($registerIdentityDocumentRequest->id)) // @phpstan-ignore missingType.checkedException (identifiant validé ci-dessus)
+        $holder = $this->holders->findById(HolderId::make($createStorageSpaceDocumentRequest->id)) // @phpstan-ignore missingType.checkedException (identifiant validé ci-dessus)
             ?? throw new HolderNotFoundException();
 
         return new GetHolderResponse(InfosHolder::fromEntity($holder));

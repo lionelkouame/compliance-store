@@ -28,12 +28,12 @@ final readonly class StoreDocumentUseCase implements UseCaseInterface
     /**
      * @throws UnknownDocumentHolderException|\Throwable when the holder id is malformed or matches no holder
      */
-    public function execute(UseCaseRequestInterface $registerIdentityDocumentRequest): StoreDocumentResponse
+    public function execute(UseCaseRequestInterface $createStorageSpaceDocumentRequest): StoreDocumentResponse
     {
         // Resolved first: nothing is encrypted or stored for an unknown holder.
-        $holder = $this->findHolder($registerIdentityDocumentRequest->holderId);
+        $holder = $this->findHolder($createStorageSpaceDocumentRequest->holderId);
 
-        $document = $this->vault->store($holder->id(), $registerIdentityDocumentRequest->content);
+        $document = $this->vault->store($holder->id(), $createStorageSpaceDocumentRequest->content);
 
         return new StoreDocumentResponse(new InfosDocument(
             id: $document->id(),

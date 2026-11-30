@@ -23,4 +23,6 @@ final class RegisterIdentityDocumentInput
 
     #[Assert\NotBlank(message: 'An expiry date is required.')]
     public ?string $expiresAt = null;
+
+    public ?string $fileContent = null;
 }

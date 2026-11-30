@@ -11,5 +11,6 @@ final readonly class CreateStorageSpaceRequest implements UseCaseRequestInterfac
     public function __construct(
         public string $code,
         public string $name,
+        public string $description,
     ) {}
 }

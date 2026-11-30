@@ -7,6 +7,7 @@ namespace App\Domain\Entity;
 use App\Domain\Exception\StorageSpace\InvalidStorageSpaceStatusTransitionException;
 use App\Domain\ValueObject\Shared\Identifier\StorageSpaceId;
 use App\Domain\ValueObject\StorageSpace\StorageSpaceCode;
+use App\Domain\ValueObject\StorageSpace\StorageSpaceDescription;
 use App\Domain\ValueObject\StorageSpace\StorageSpaceName;
 use App\Domain\ValueObject\StorageSpace\StorageSpaceStatus;
 
@@ -16,6 +17,7 @@ final readonly class StorageSpace
         public StorageSpaceId $id,
         public StorageSpaceCode $code,
         public StorageSpaceName $name,
+        public StorageSpaceDescription $description,
         public StorageSpaceStatus $status,
         public \DateTimeImmutable $createdAt,
     ) {}
@@ -24,11 +26,13 @@ final readonly class StorageSpace
         StorageSpaceId $id,
         StorageSpaceCode $code,
         StorageSpaceName $name,
+        StorageSpaceDescription $description,
     ): self {
         return new self(
             id: $id,
             code: $code,
             name: $name,
+            description: $description,
             status: StorageSpaceStatus::Active,
             createdAt: new \DateTimeImmutable('now', new \DateTimeZone('UTC')),
         );
