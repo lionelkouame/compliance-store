@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace App\Infrastructure\Persistence\Doctrine\Type;
+namespace App\Infrastructure\Persistence\Doctrine\Type\Shared\Identifier;
 
 use App\Domain\ValueObject\Shared\Identifier\DocumentId;
 use Doctrine\DBAL\Platforms\AbstractPlatform;

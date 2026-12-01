@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace App\Infrastructure\Persistence\Doctrine\Type;
+namespace App\Infrastructure\Persistence\Doctrine\Type\Holder;
 
 use App\Domain\ValueObject\Holder\HolderName;
 use Doctrine\DBAL\Platforms\AbstractPlatform;

@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace App\Infrastructure\Persistence\Doctrine\Type;
+namespace App\Infrastructure\Persistence\Doctrine\Type\StorageSpace;
 
 use App\Domain\ValueObject\StorageSpace\StorageSpaceCode;
 use Doctrine\DBAL\Platforms\AbstractPlatform;

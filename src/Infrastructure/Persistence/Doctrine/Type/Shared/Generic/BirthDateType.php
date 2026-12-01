@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace App\Infrastructure\Persistence\Doctrine\Type;
+namespace App\Infrastructure\Persistence\Doctrine\Type\Shared\Generic;
 
 use App\Domain\ValueObject\Shared\Generic\BirthDate;
 use Doctrine\DBAL\Platforms\AbstractPlatform;

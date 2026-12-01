@@ -23,4 +23,4 @@ parameters:
         -
             identifier: missingType.checkedException
             paths:
-                - src/Infrastructure/Persistence/Doctrine/Type/*
+                - src/Infrastructure/Persistence/Doctrine/Type
