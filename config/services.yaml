@@ -21,6 +21,10 @@ services:
     # this creates a service per class whose id is the fully-qualified class name
     App\:
         resource: '../src/'
+        exclude:
+            # Migrations Doctrine (namespace DoctrineMigrations) : chargées par
+            # doctrine/migrations, ce ne sont pas des services (issue #98).
+            - '../src/Infrastructure/Persistence/Doctrine/Migrations/'
 
     # add more service definitions when explicit configuration is needed
     # please note that last definitions always *replace* previous ones
