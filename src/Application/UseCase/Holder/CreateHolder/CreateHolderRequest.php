@@ -10,6 +10,7 @@ final readonly class CreateHolderRequest implements UseCaseRequestInterface
 {
     public function __construct(
         public string $holderName,
+        public string $naturalPersonId,
         public string $birthDate,
         public string $email,
     ){}

@@ -34,13 +34,13 @@ final readonly class CreateStorageSpaceUseCase implements UseCaseInterface
      * @throws StorageSpaceCodeAlreadyExistsException when the code is already taken
      * @throws InvalidValueException when the code or the name is invalid
      *
-     * @var CreateStorageSpaceRequest $createStorageSpaceDocumentRequest
+     * @var CreateStorageSpaceRequest $storeDocumentRequest
      */
-    public function execute(UseCaseRequestInterface $createStorageSpaceDocumentRequest): CreateStorageSpaceResponse
+    public function execute(UseCaseRequestInterface $storeDocumentRequest): CreateStorageSpaceResponse
     {
-        $code = new StorageSpaceCode($createStorageSpaceDocumentRequest->code);
-        $name = new StorageSpaceName($createStorageSpaceDocumentRequest->name);
-        $description = new StorageSpaceDescription($createStorageSpaceDocumentRequest->description);
+        $code = new StorageSpaceCode($storeDocumentRequest->code);
+        $name = new StorageSpaceName($storeDocumentRequest->name);
+        $description = new StorageSpaceDescription($storeDocumentRequest->description);
 
         if (null !== $this->storageSpaces->findByCode($code)) {
             throw StorageSpaceCodeAlreadyExistsException::withCode($code);

@@ -11,9 +11,9 @@ namespace App\Application\UseCase;
 interface UseCaseInterface
 {
     /**
-     * @param TRequest $createStorageSpaceDocumentRequest
+     * @param TRequest $storeDocumentRequest
      *
      * @return TResponse
      */
-    public function execute(UseCaseRequestInterface $createStorageSpaceDocumentRequest): UseCaseResponseInterface;
+    public function execute(UseCaseRequestInterface $storeDocumentRequest): UseCaseResponseInterface;
 }

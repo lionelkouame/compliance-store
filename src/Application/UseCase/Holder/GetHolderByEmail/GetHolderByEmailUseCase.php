@@ -24,10 +24,10 @@ final readonly class GetHolderByEmailUseCase implements UseCaseInterface
     /**
      * @throws HolderNotFoundException when the email is malformed or matches no holder
      */
-    public function execute(UseCaseRequestInterface $createStorageSpaceDocumentRequest): GetHolderByEmailResponse
+    public function execute(UseCaseRequestInterface $storeDocumentRequest): GetHolderByEmailResponse
     {
         try {
-            $email = Email::make($createStorageSpaceDocumentRequest->email);
+            $email = Email::make($storeDocumentRequest->email);
         } catch (InvalidValueException) {
             // A malformed email cannot match any holder: it is "not found" (ADR 0013).
             throw new HolderNotFoundException();

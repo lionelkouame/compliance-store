@@ -8,6 +8,7 @@ use App\Domain\Entity\Holder;
 use App\Domain\Event\DomainEvent;
 use App\Domain\ValueObject\Document\Email;
 use App\Domain\ValueObject\Shared\Identifier\HolderId;
+use App\Domain\ValueObject\Shared\Identifier\NaturalPersonId;
 
 /**
  * Raised once a new {@see Holder} has been created and persisted.
@@ -19,6 +20,7 @@ final readonly class HolderCreated implements DomainEvent
 {
     public function __construct(
         private HolderId $holderId,
+        private NaturalPersonId $naturalPersonId,
         private Email $email,
         private \DateTimeImmutable $occurredAt,
     ) {}
@@ -30,6 +32,7 @@ final readonly class HolderCreated implements DomainEvent
     {
         return new self(
             $holder->id(),
+            $holder->naturalPersonId(),
             $holder->email(),
             $holder->createdAt(),
         );

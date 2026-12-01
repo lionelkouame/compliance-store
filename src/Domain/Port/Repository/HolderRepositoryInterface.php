@@ -10,12 +10,15 @@ use App\Domain\Exception\Holder\InvalidHolderStatusTransitionException;
 use App\Domain\ValueObject\Document\Email;
 use App\Domain\ValueObject\Holder\HolderStatus;
 use App\Domain\ValueObject\Shared\Identifier\HolderId;
+use App\Domain\ValueObject\Shared\Identifier\NaturalPersonId;
 
 interface HolderRepositoryInterface
 {
     public function findById(HolderId $id): ?Holder;
 
     public function findByEmail(Email $email): ?Holder;
+
+    public function findByNaturalPersonId(NaturalPersonId $naturalPersonId): ?Holder;
 
     /**
      * @throws HolderAlreadyExistsException when the email is already taken, including by a concurrent insert

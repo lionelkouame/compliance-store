@@ -33,12 +33,12 @@ final readonly class RegisterIdentityDocumentUseCase implements UseCaseInterface
      * @throws IdentityDocumentExpiredException when the document has already expired
      * @throws InvalidValueException when a field breaks a value object invariant
      */
-    public function execute(UseCaseRequestInterface $createStorageSpaceDocumentRequest): RegisterIdentityDocumentResponse
+    public function execute(UseCaseRequestInterface $storeDocumentRequest): RegisterIdentityDocumentResponse
     {
-        /** @var RegisterIdentityDocumentRequest $createStorageSpaceDocumentRequest */
-        $type = IdentityDocumentType::fromString($createStorageSpaceDocumentRequest->type);
-        $country = new CountryCode($createStorageSpaceDocumentRequest->country);
-        $number = new IdentityDocumentNumber($createStorageSpaceDocumentRequest->number);
+        /** @var RegisterIdentityDocumentRequest $storeDocumentRequest */
+        $type = IdentityDocumentType::fromString($storeDocumentRequest->type);
+        $country = new CountryCode($storeDocumentRequest->country);
+        $number = new IdentityDocumentNumber($storeDocumentRequest->number);
 
         if (null !== $this->identityDocuments->findByNumber($type, $country, $number)) {
             throw IdentityDocumentAlreadyExistsException::withType($type, $country);
@@ -49,7 +49,7 @@ final readonly class RegisterIdentityDocumentUseCase implements UseCaseInterface
             type: $type,
             country: $country,
             number: $number,
-            expiresAt: ExpiryDate::make($createStorageSpaceDocumentRequest->expiresAt),
+            expiresAt: ExpiryDate::make($storeDocumentRequest->expiresAt),
         );
 
         $this->identityDocuments->add($identityDocument);

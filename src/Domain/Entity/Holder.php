@@ -10,6 +10,7 @@ use App\Domain\ValueObject\Holder\HolderName;
 use App\Domain\ValueObject\Holder\HolderStatus;
 use App\Domain\ValueObject\Shared\Generic\BirthDate;
 use App\Domain\ValueObject\Shared\Identifier\HolderId;
+use App\Domain\ValueObject\Shared\Identifier\NaturalPersonId;
 
 /**
  * The natural person a sensitive document belongs to (data subject under
@@ -40,6 +41,7 @@ final readonly class Holder
      */
     private function __construct(
         private HolderId $id,
+        private NaturalPersonId $naturalPersonId,
         private HolderName $name,
         private BirthDate $birthDate,
         private HolderStatus $status,
@@ -52,6 +54,7 @@ final readonly class Holder
 
     public static function create(
         HolderId $id,
+        NaturalPersonId $naturalPersonId,
         HolderName $name,
         BirthDate $birthDate,
         Email $email,
@@ -59,6 +62,7 @@ final readonly class Holder
     ): self {
         return new self(
             id: $id,
+            naturalPersonId: $naturalPersonId,
             name: $name,
             birthDate: $birthDate,
             status: HolderStatus::Active,
@@ -134,6 +138,11 @@ final readonly class Holder
     public function id(): HolderId
     {
         return $this->id;
+    }
+
+    public function naturalPersonId(): NaturalPersonId
+    {
+        return $this->naturalPersonId;
     }
 
     public function name(): HolderName

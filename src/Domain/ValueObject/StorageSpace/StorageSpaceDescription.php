@@ -22,7 +22,7 @@ final readonly class StorageSpaceDescription
         }
 
         if (mb_strlen($trimmed) > 255) {
-            throw new InvalidValueException('A storage space decsription cannot exceed 255 characters.');
+            throw new InvalidValueException('A storage space description cannot exceed 255 characters.');
         }
     }
 

@@ -11,10 +11,11 @@ use App\Domain\Port\Repository\HolderRepositoryInterface;
 use App\Domain\ValueObject\Document\Email;
 use App\Domain\ValueObject\Holder\HolderStatus;
 use App\Domain\ValueObject\Shared\Identifier\HolderId;
-use App\Infrastructure\Persistence\Doctrine\Type\Document\EmailType;
-use App\Infrastructure\Persistence\Doctrine\Type\Holder\HolderNameType;
-use App\Infrastructure\Persistence\Doctrine\Type\Shared\Generic\BirthDateType;
-use App\Infrastructure\Persistence\Doctrine\Type\Shared\Identifier\HolderIdType;
+use App\Domain\ValueObject\Shared\Identifier\NaturalPersonId;
+use App\Infrastructure\Persistence\Doctrine\Type\BirthDateType;
+use App\Infrastructure\Persistence\Doctrine\Type\EmailType;
+use App\Infrastructure\Persistence\Doctrine\Type\HolderIdType;
+use App\Infrastructure\Persistence\Doctrine\Type\HolderNameType;
 use Doctrine\Bundle\DoctrineBundle\Repository\ServiceEntityRepository;
 use Doctrine\DBAL\Exception\UniqueConstraintViolationException;
 use Doctrine\DBAL\Types\Types;
@@ -38,6 +39,11 @@ final class HolderRepository extends ServiceEntityRepository implements HolderRe
     public function findByEmail(Email $email): ?Holder
     {
         return $this->findOneBy(['email' => $email]);
+    }
+
+    public function findByNaturalPersonId(NaturalPersonId $naturalPersonId): ?Holder
+    {
+        return $this->findOneBy(['natural_person_id' => $naturalPersonId]);
     }
 
     /**
