@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace App\Infrastructure\Persistence\Doctrine\Type;
+namespace App\Infrastructure\Persistence\Doctrine\Type\Document;
 
 use App\Domain\ValueObject\Document\FileHash;
 use Doctrine\DBAL\Platforms\AbstractPlatform;

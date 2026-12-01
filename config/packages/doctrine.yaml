@@ -8,39 +8,39 @@ doctrine:
 
         types:
             document_id:
-                class: App\Infrastructure\Persistence\Doctrine\Type\DocumentIdType
+                class: App\Infrastructure\Persistence\Doctrine\Type\Shared\Identifier\DocumentIdType
             file_hash:
-                class: App\Infrastructure\Persistence\Doctrine\Type\FileHashType
+                class: App\Infrastructure\Persistence\Doctrine\Type\Document\FileHashType
             wrapped_data_key:
-                class: App\Infrastructure\Persistence\Doctrine\Type\WrappedDataKeyType
+                class: App\Infrastructure\Persistence\Doctrine\Type\Document\WrappedDataKeyType
             storage_space_id:
-                class: App\Infrastructure\Persistence\Doctrine\Type\StorageSpaceIdType
+                class: App\Infrastructure\Persistence\Doctrine\Type\Shared\Identifier\StorageSpaceIdType
             storage_space_code:
-                class: App\Infrastructure\Persistence\Doctrine\Type\StorageSpaceCodeType
+                class: App\Infrastructure\Persistence\Doctrine\Type\StorageSpace\StorageSpaceCodeType
             storage_space_name:
-                class: App\Infrastructure\Persistence\Doctrine\Type\StorageSpaceNameType
+                class: App\Infrastructure\Persistence\Doctrine\Type\StorageSpace\StorageSpaceNameType
             identity_document_id:
-                class: App\Infrastructure\Persistence\Doctrine\Type\IdentityDocumentIdType
+                class: App\Infrastructure\Persistence\Doctrine\Type\Shared\Identifier\IdentityDocumentIdType
             identity_document_number:
-                class: App\Infrastructure\Persistence\Doctrine\Type\IdentityDocumentNumberType
+                class: App\Infrastructure\Persistence\Doctrine\Type\IdentityDocument\IdentityDocumentNumberType
             country_code:
-                class: App\Infrastructure\Persistence\Doctrine\Type\CountryCodeType
+                class: App\Infrastructure\Persistence\Doctrine\Type\Shared\Generic\CountryCodeType
             holder_id:
-                class: App\Infrastructure\Persistence\Doctrine\Type\HolderIdType
+                class: App\Infrastructure\Persistence\Doctrine\Type\Shared\Identifier\HolderIdType
             holder_name:
-                class:  App\Infrastructure\Persistence\Doctrine\Type\HolderNameType
+                class:  App\Infrastructure\Persistence\Doctrine\Type\Holder\HolderNameType
             email:
-                class: App\Infrastructure\Persistence\Doctrine\Type\EmailType
+                class: App\Infrastructure\Persistence\Doctrine\Type\Document\EmailType
             birth_date:
-                class: App\Infrastructure\Persistence\Doctrine\Type\BirthDateType
+                class: App\Infrastructure\Persistence\Doctrine\Type\Shared\Generic\BirthDateType
             expiry_date:
-                class: App\Infrastructure\Persistence\Doctrine\Type\ExpiryDateType
+                class: App\Infrastructure\Persistence\Doctrine\Type\IdentityDocument\ExpiryDateType
             natural_person_id:
-                class: App\Infrastructure\Persistence\Doctrine\Type\NaturalPersonIdType
+                class: App\Infrastructure\Persistence\Doctrine\Type\Shared\Identifier\NaturalPersonIdType
             first_name:
-                class: App\Infrastructure\Persistence\Doctrine\Type\FirstNameType
+                class: App\Infrastructure\Persistence\Doctrine\Type\NaturalPerson\FirstNameType
             last_name:
-                class: App\Infrastructure\Persistence\Doctrine\Type\LastNameType
+                class: App\Infrastructure\Persistence\Doctrine\Type\NaturalPerson\LastNameType
     orm:
         validate_xml_mapping: true
         naming_strategy: doctrine.orm.naming_strategy.underscore

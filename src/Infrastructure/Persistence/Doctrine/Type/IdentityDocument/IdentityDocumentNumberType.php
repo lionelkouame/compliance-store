@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace App\Infrastructure\Persistence\Doctrine\Type;
+namespace App\Infrastructure\Persistence\Doctrine\Type\IdentityDocument;
 
 use App\Domain\ValueObject\IdentityDocument\IdentityDocumentNumber;
 use Doctrine\DBAL\Platforms\AbstractPlatform;

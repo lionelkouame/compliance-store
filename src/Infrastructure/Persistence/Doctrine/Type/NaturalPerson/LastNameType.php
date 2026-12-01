@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace App\Infrastructure\Persistence\Doctrine\Type;
+namespace App\Infrastructure\Persistence\Doctrine\Type\NaturalPerson;
 
 use App\Domain\ValueObject\NaturalPerson\LastName;
 use Doctrine\DBAL\Platforms\AbstractPlatform;
