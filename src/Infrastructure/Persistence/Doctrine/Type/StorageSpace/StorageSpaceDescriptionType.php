@@ -2,10 +2,9 @@
 
 declare(strict_types=1);
 
-namespace App\Infrastructure\Persistence\Doctrine\Type;
+namespace App\Infrastructure\Persistence\Doctrine\Type\StorageSpace;
 
 use App\Domain\ValueObject\StorageSpace\StorageSpaceDescription;
-use App\Domain\ValueObject\StorageSpace\StorageSpaceName;
 use Doctrine\DBAL\Platforms\AbstractPlatform;
 use Doctrine\DBAL\Types\StringType;
 
