@@ -27,6 +27,8 @@ final readonly class StoreDocumentUseCase implements UseCaseInterface
 
     /**
      * @throws UnknownDocumentHolderException|\Throwable when the holder id is malformed or matches no holder
+     *
+     * @var  StoreDocumentRequest $storeDocumentRequest
      */
     public function execute(UseCaseRequestInterface $storeDocumentRequest): StoreDocumentResponse
     {

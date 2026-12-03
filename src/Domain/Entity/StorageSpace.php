@@ -14,12 +14,12 @@ use App\Domain\ValueObject\StorageSpace\StorageSpaceStatus;
 final readonly class StorageSpace
 {
     public function __construct(
-        public StorageSpaceId $id,
-        public StorageSpaceCode $code,
-        public StorageSpaceName $name,
-        public StorageSpaceDescription $description,
-        public StorageSpaceStatus $status,
-        public \DateTimeImmutable $createdAt,
+        private StorageSpaceId $id,
+        private StorageSpaceCode $code,
+        private StorageSpaceName $name,
+        private StorageSpaceDescription $description,
+        private StorageSpaceStatus $status,
+        private \DateTimeImmutable $createdAt,
     ) {}
 
     public static function create(
