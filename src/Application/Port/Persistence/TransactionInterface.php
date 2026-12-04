@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace App\Domain\Port\Persistence;
+namespace App\Application\Port\Persistence;
 
 /**
  * Exécute plusieurs écritures en base comme une seule unité : toutes sont

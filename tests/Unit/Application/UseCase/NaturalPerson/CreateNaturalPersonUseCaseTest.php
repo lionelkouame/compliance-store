@@ -4,11 +4,11 @@ declare(strict_types=1);
 
 namespace App\Tests\Unit\Application\UseCase\NaturalPerson;
 
+use App\Application\Port\Service\GeneratorInterface;
 use App\Application\UseCase\NaturalPerson\CreateNaturalPerson\CreateNaturalPersonRequest;
 use App\Application\UseCase\NaturalPerson\CreateNaturalPerson\CreateNaturalPersonUseCase;
 use App\Domain\Entity\NaturalPerson;
 use App\Domain\Port\Repository\NaturalPersonRepositoryInterface;
-use App\Domain\Port\Service\GeneratorInterface;
 use App\Domain\ValueObject\NaturalPerson\Gender;
 use PHPUnit\Framework\TestCase;
 

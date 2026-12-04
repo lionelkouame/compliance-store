@@ -4,12 +4,12 @@ declare(strict_types=1);
 
 namespace App\Tests\Unit\Application\Service\Document;
 
+use App\Application\Port\Gateway\CipherGatewayInterface;
+use App\Application\Port\Gateway\StorageGatewayInterface;
+use App\Application\Port\Service\GeneratorInterface;
 use App\Application\Service\Document\DocumentVault;
 use App\Domain\Entity\Document;
-use App\Domain\Port\Gateway\CipherGatewayInterface;
-use App\Domain\Port\Gateway\StorageGatewayInterface;
 use App\Domain\Port\Repository\DocumentRepositoryInterface;
-use App\Domain\Port\Service\GeneratorInterface;
 use App\Domain\ValueObject\Document\WrappedDataKey;
 use App\Domain\ValueObject\Shared\Generic\EncryptedPayload;
 use App\Domain\ValueObject\Shared\Generic\EncryptionEnvelope;

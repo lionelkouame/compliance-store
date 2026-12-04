@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace App\Domain\Port\Gateway;
+namespace App\Application\Port\Gateway;
 
 use App\Domain\ValueObject\Shared\Identifier\DocumentId;
 

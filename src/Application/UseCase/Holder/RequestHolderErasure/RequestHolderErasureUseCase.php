@@ -4,12 +4,12 @@ declare(strict_types=1);
 
 namespace App\Application\UseCase\Holder\RequestHolderErasure;
 
+use App\Application\Port\Event\DomainEventPublisher;
 use App\Application\UseCase\UseCaseInterface;
 use App\Application\UseCase\UseCaseRequestInterface;
 use App\Domain\Event\Holder\HolderErasureRequested;
 use App\Domain\Exception\Holder\HolderNotFoundException;
 use App\Domain\Exception\Holder\InvalidHolderStatusTransitionException;
-use App\Domain\Port\Event\DomainEventPublisher;
 use App\Domain\Port\Repository\HolderRepositoryInterface;
 use App\Domain\Port\Service\IdValidatorInterface;
 use App\Domain\ReadModel\Holder\InfosHolder;

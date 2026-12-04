@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 namespace App\Tests\Unit\Application\UseCase\Holder;
 
+use App\Application\Port\Event\DomainEventPublisher;
+use App\Application\Port\Service\GeneratorInterface;
 use App\Application\UseCase\Holder\CreateHolder\CreateHolderRequest;
 use App\Application\UseCase\Holder\CreateHolder\CreateHolderUseCase;
 use App\Domain\Entity\Holder;
@@ -11,9 +13,7 @@ use App\Domain\Event\Holder\HolderCreated;
 use App\Domain\Exception\AlreadyExistException;
 use App\Domain\Exception\Holder\HolderAlreadyExistsException;
 use App\Domain\Exception\InvalidValueException;
-use App\Domain\Port\Event\DomainEventPublisher;
 use App\Domain\Port\Repository\HolderRepositoryInterface;
-use App\Domain\Port\Service\GeneratorInterface;
 use App\Domain\ValueObject\Document\Email;
 use App\Domain\ValueObject\Holder\HolderName;
 use App\Domain\ValueObject\Shared\Generic\BirthDate;

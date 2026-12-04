@@ -4,6 +4,9 @@ declare(strict_types=1);
 
 namespace App\Tests\Unit\Application\UseCase\Document;
 
+use App\Application\Port\Gateway\CipherGatewayInterface;
+use App\Application\Port\Gateway\StorageGatewayInterface;
+use App\Application\Port\Service\GeneratorInterface;
 use App\Application\Service\Document\DocumentVault;
 use App\Application\UseCase\Document\StoreDocument\StoreDocumentRequest;
 use App\Application\UseCase\Document\StoreDocument\StoreDocumentUseCase;
@@ -11,11 +14,8 @@ use App\Domain\Entity\Document;
 use App\Domain\Entity\Holder;
 use App\Domain\Exception\Document\UnknownDocumentHolderException;
 use App\Domain\Exception\InvalidDataException;
-use App\Domain\Port\Gateway\CipherGatewayInterface;
-use App\Domain\Port\Gateway\StorageGatewayInterface;
 use App\Domain\Port\Repository\DocumentRepositoryInterface;
 use App\Domain\Port\Repository\HolderRepositoryInterface;
-use App\Domain\Port\Service\GeneratorInterface;
 use App\Domain\Port\Service\IdValidatorInterface;
 use App\Domain\ValueObject\Document\Email;
 use App\Domain\ValueObject\Document\WrappedDataKey;

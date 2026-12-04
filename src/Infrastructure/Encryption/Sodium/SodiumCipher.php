@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace App\Infrastructure\Encryption\Sodium;
 
-use App\Domain\Port\Gateway\CipherGatewayInterface;
+use App\Application\Port\Gateway\CipherGatewayInterface;
 use App\Domain\ValueObject\Document\WrappedDataKey;
 use App\Domain\ValueObject\Shared\Generic\EncryptedPayload;
 use App\Domain\ValueObject\Shared\Generic\EncryptionEnvelope;
@@ -14,7 +14,7 @@ use App\Domain\ValueObject\Shared\Generic\EncryptionEnvelope;
  * encrypted with a unique, random Data Key, itself encrypted by the Master
  * Key. Nonces are prepended to their respective ciphertext.
  */
-final readonly class SodiumCipherGateway implements CipherGatewayInterface
+final readonly class SodiumCipher implements CipherGatewayInterface
 {
     public function __construct(
         private string $masterKey,

@@ -4,12 +4,12 @@ declare(strict_types=1);
 
 namespace App\Application\UseCase\NaturalPerson\CreateNaturalPerson;
 
+use App\Application\Port\Service\GeneratorInterface;
 use App\Application\UseCase\UseCaseInterface;
 use App\Application\UseCase\UseCaseRequestInterface;
 use App\Domain\Entity\NaturalPerson;
 use App\Domain\Exception\InvalidValueException;
 use App\Domain\Port\Repository\NaturalPersonRepositoryInterface;
-use App\Domain\Port\Service\GeneratorInterface;
 use App\Domain\ReadModel\NaturalPerson\IdentifierNaturalPerson;
 use App\Domain\ValueObject\NaturalPerson\FirstName;
 use App\Domain\ValueObject\NaturalPerson\Gender;

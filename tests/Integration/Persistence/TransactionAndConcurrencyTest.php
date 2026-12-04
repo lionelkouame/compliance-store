@@ -4,11 +4,11 @@ declare(strict_types=1);
 
 namespace App\Tests\Integration\Persistence;
 
+use App\Application\Port\Persistence\TransactionInterface;
 use App\Domain\Entity\Holder;
 use App\Domain\Entity\StorageSpace;
 use App\Domain\Exception\Holder\InvalidHolderStatusTransitionException;
 use App\Domain\Exception\StorageSpace\InvalidStorageSpaceStatusTransitionException;
-use App\Domain\Port\Persistence\TransactionInterface;
 use App\Domain\Port\Repository\HolderRepositoryInterface;
 use App\Domain\Port\Repository\StorageSpaceRepositoryInterface;
 use App\Domain\ValueObject\Document\Email;

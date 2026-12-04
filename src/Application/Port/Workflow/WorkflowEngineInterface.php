@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace App\Domain\Port\Workflow;
+namespace App\Application\Port\Workflow;
 
 use App\Domain\Exception\Workflow\TransitionNotAllowedException;
 

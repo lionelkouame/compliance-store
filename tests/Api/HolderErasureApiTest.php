@@ -6,9 +6,9 @@ namespace App\Tests\Api;
 
 use ApiPlatform\Symfony\Bundle\Test\ApiTestCase;
 use ApiPlatform\Symfony\Bundle\Test\Client;
+use App\Application\Port\Gateway\StorageGatewayInterface;
 use App\Domain\Entity\Document;
 use App\Domain\Entity\Holder;
-use App\Domain\Port\Gateway\StorageGatewayInterface;
 use App\Domain\ValueObject\Shared\Identifier\DocumentId;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Component\HttpFoundation\File\UploadedFile;

@@ -4,6 +4,9 @@ declare(strict_types=1);
 
 namespace App\Tests\Unit\Application\UseCase\Holder;
 
+use App\Application\Port\Event\DomainEventPublisher;
+use App\Application\Port\Gateway\StorageGatewayInterface;
+use App\Application\Port\Persistence\TransactionInterface;
 use App\Application\UseCase\Holder\AnonymizeHolder\AnonymizeHolderRequest;
 use App\Application\UseCase\Holder\AnonymizeHolder\AnonymizeHolderUseCase;
 use App\Domain\Entity\Document;
@@ -11,9 +14,6 @@ use App\Domain\Entity\Holder;
 use App\Domain\Event\Holder\HolderAnonymized;
 use App\Domain\Exception\Holder\HolderNotFoundException;
 use App\Domain\Exception\Holder\InvalidHolderStatusTransitionException;
-use App\Domain\Port\Event\DomainEventPublisher;
-use App\Domain\Port\Gateway\StorageGatewayInterface;
-use App\Domain\Port\Persistence\TransactionInterface;
 use App\Domain\Port\Repository\DocumentRepositoryInterface;
 use App\Domain\Port\Repository\HolderRepositoryInterface;
 use App\Domain\Port\Service\IdValidatorInterface;

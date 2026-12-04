@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Domain\Port\Service;
+namespace App\Application\Port\Service;
 
 interface GeneratorInterface
 {
