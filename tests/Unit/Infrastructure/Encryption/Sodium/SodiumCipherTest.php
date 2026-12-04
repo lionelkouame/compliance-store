@@ -7,7 +7,7 @@ namespace App\Tests\Unit\Infrastructure\Encryption\Sodium;
 use App\Infrastructure\Encryption\Sodium\SodiumCipher;
 use PHPUnit\Framework\TestCase;
 
-final class SodiumCipherGatewayTest extends TestCase
+final class SodiumCipherTest extends TestCase
 {
     public function testEncryptThenDecryptRoundTripsThePlaintext(): void
     {

@@ -13,7 +13,7 @@ use Symfony\Component\Workflow\Transition;
 use Symfony\Component\Workflow\WorkflowInterface;
 
 /**
- * Adapter wiring the domain {@see WorkflowEngineInterface} port onto
+ * Adapter wiring the application {@see WorkflowEngineInterface} port onto
  * symfony/workflow.
  *
  * Workflows are declared in config/packages/workflow.yaml and resolved by

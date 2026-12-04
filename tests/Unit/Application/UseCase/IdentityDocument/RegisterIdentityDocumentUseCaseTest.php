@@ -4,13 +4,13 @@ declare(strict_types=1);
 
 namespace App\Tests\Unit\Application\UseCase\IdentityDocument;
 
+use App\Application\Port\Service\GeneratorInterface;
 use App\Application\UseCase\IdentityDocument\RegisterIdentityDocument\RegisterIdentityDocumentRequest;
 use App\Application\UseCase\IdentityDocument\RegisterIdentityDocument\RegisterIdentityDocumentUseCase;
 use App\Domain\Entity\IdentityDocument;
 use App\Domain\Exception\IdentityDocument\IdentityDocumentAlreadyExistsException;
 use App\Domain\Exception\InvalidValueException;
 use App\Domain\Port\Repository\IdentityDocumentRepositoryInterface;
-use App\Domain\Port\Service\IdentityDocumentIdGeneratorInterface;
 use App\Domain\ValueObject\Document\IdentityDocumentType;
 use App\Domain\ValueObject\IdentityDocument\ExpiryDate;
 use App\Domain\ValueObject\IdentityDocument\IdentityDocumentNumber;
@@ -80,8 +80,8 @@ final class RegisterIdentityDocumentUseCaseTest extends TestCase
 
     private function useCase(IdentityDocumentRepositoryInterface $identityDocuments): RegisterIdentityDocumentUseCase
     {
-        $idGenerator = $this->createStub(IdentityDocumentIdGeneratorInterface::class);
-        $idGenerator->method('generate')->willReturn(IdentityDocumentId::make(self::ID));
+        $idGenerator = $this->createStub(GeneratorInterface::class);
+        $idGenerator->method('generate')->willReturn(self::ID);
 
         return new RegisterIdentityDocumentUseCase(
             identityDocuments: $identityDocuments,

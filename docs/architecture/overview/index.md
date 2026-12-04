@@ -15,23 +15,27 @@ src/
 │   ├── ValueObject/<Feature>/  # Objets de valeur immuables, invariants validés à la construction
 │   ├── ReadModel/<Feature>/    # Projections en lecture seule renvoyées par les use cases
 │   ├── Exception/              # Catégories d'exceptions métier + exceptions par fonctionnalité (ADR 0013)
-│   └── Port/                   # Contrats d'interfaces (Ports Hexagonaux)
-│       ├── Gateway/            # StorageGatewayInterface, CipherGatewayInterface
+│   └── Port/                   # Ports appelés par le Domaine ou faisant partie du modèle
 │       ├── Repository/         # HolderRepositoryInterface, StorageSpaceRepositoryInterface...
-│       ├── Service/            # GeneratorInterface, IdValidatorInterface...
-│       └── Workflow/           # WorkflowEngineInterface (ADR 0014)
+│       └── Service/            # IdValidatorInterface (utilisé par les identifiants)
 │
 ├── Application/                # COUCHE APPLICATION (Orchestration des cas d'usage)
 │   ├── UseCase/<Feature>/<Action>/
 │   │   ├── <Action>Request.php   # Données d'entrée primitives
 │   │   ├── <Action>Response.php  # Enveloppe un ReadModel du Domaine
 │   │   └── <Action>UseCase.php   # Orchestration
-│   └── Service/<Feature>/        # Logique partagée entre use cases (ADR 0016), ex. DocumentVault
+│   ├── Service/<Feature>/        # Logique partagée entre use cases (ADR 0016), ex. DocumentVault
+│   └── Port/                     # Ports appelés par les use cases et services applicatifs
+│       ├── Event/                # DomainEventPublisher
+│       ├── Gateway/              # StorageGatewayInterface, CipherGatewayInterface
+│       ├── Persistence/          # TransactionInterface
+│       ├── Service/              # GeneratorInterface
+│       └── Workflow/             # WorkflowEngineInterface (ADR 0014)
 │
 └── Infrastructure/             # COUCHE INFRASTRUCTURE (Implémentations techniques)
     │                           # <Responsabilité>/<Technologie>/ (ADR 0008, ADR 0015)
-    ├── Encryption/Sodium/      # SodiumCipherGateway (chiffrement d'enveloppe)
-    ├── Storage/Flysystem/      # FlysystemStorageGateway + StorageKey (stockage S3-compatible)
+    ├── Encryption/Sodium/      # SodiumCipher (chiffrement d'enveloppe)
+    ├── Storage/Flysystem/      # MiniIoStorage + StorageKey (stockage S3-compatible)
     ├── Persistence/Doctrine/   # Repositories, mappings XML, types Doctrine et Fixtures/ (PostgreSQL)
     ├── Identity/SymfonyUid/    # Générateurs et validateurs d'UUID
     ├── Event/Symfony/          # SymfonyDomainEventDispatcher + listeners

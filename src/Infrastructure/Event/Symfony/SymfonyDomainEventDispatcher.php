@@ -9,7 +9,7 @@ use App\Domain\Event\DomainEvent;
 use Psr\EventDispatcher\EventDispatcherInterface as PsrEventDispatcherInterface;
 
 /**
- * Adapter wiring the domain {@see DomainEventDispatcherInterface} port onto
+ * Adapter wiring the application {@see DomainEventDispatcherInterface} port onto
  * Symfony's PSR-14 event dispatcher.
  *
  * Domain events are dispatched as-is: listeners subscribe to their concrete

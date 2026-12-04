@@ -10,7 +10,7 @@ use App\Domain\Exception\Workflow\TransitionNotAllowedException;
  * Port the application uses to move a subject through a workflow
  * (state machine) declared in configuration.
  *
- * Kept in the domain so use cases never depend on symfony/workflow directly
+ * Kept in the application layer so use cases never depend on symfony/workflow directly
  * (ADR 0014). The infrastructure provides the adapter.
  *
  * The subject is a plain domain entity: it exposes its current place through

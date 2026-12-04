@@ -29,7 +29,7 @@ services:
     # add more service definitions when explicit configuration is needed
     # please note that last definitions always *replace* previous ones
 
-    # S3-compatible client used by FlysystemStorageGateway (documents.storage, see flysystem.yaml).
+    # S3-compatible client used by MiniIoStorage (documents.storage, see flysystem.yaml).
     Aws\S3\S3Client:
         arguments:
             -
@@ -50,18 +50,18 @@ services:
             $environment: '%kernel.environment%'
             $version: '%app.version%'
 
-    App\Infrastructure\Encryption\Sodium\SodiumCipherGateway:
+    App\Infrastructure\Encryption\Sodium\SodiumCipher:
         arguments:
             $masterKey: '%env(base64:DOCUMENT_MASTER_KEY)%'
 
-    # Bind the domain event-dispatcher port to its Symfony/PSR-14 adapter.
-    App\Domain\Port\Event\DomainEventPublisher: '@App\Infrastructure\Event\Symfony\SymfonyDomainEventDispatcher'
+    # Bind the application event-dispatcher port to its Symfony/PSR-14 adapter.
+    App\Application\Port\Event\DomainEventPublisher: '@App\Infrastructure\Event\Symfony\SymfonyDomainEventDispatcher'
 
-    # Bind the domain workflow port to its symfony/workflow adapter (ADR 0014).
-    App\Domain\Port\Workflow\WorkflowEngineInterface: '@App\Infrastructure\Workflow\Symfony\SymfonyWorkflowEngine'
+    # Bind the application workflow port to its symfony/workflow adapter (ADR 0014).
+    App\Application\Port\Workflow\WorkflowEngineInterface: '@App\Infrastructure\Workflow\Symfony\SymfonyWorkflowEngine'
 
-    # Bind the domain transaction port to its Doctrine adapter (issue #90).
-    App\Domain\Port\Persistence\TransactionInterface: '@App\Infrastructure\Persistence\Doctrine\DoctrineTransaction'
+    # Bind the application transaction port to its Doctrine adapter (issue #90).
+    App\Application\Port\Persistence\TransactionInterface: '@App\Infrastructure\Persistence\Doctrine\DoctrineTransaction'
 
 when@test:
     services:
