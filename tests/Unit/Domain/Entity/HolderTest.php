@@ -12,6 +12,7 @@ use App\Domain\ValueObject\Holder\HolderName;
 use App\Domain\ValueObject\Holder\HolderStatus;
 use App\Domain\ValueObject\Shared\Generic\BirthDate;
 use App\Domain\ValueObject\Shared\Identifier\HolderId;
+use App\Domain\ValueObject\Shared\Identifier\NaturalPersonId;
 use PHPUnit\Framework\TestCase;
 
 final class HolderTest extends TestCase
@@ -100,6 +101,7 @@ final class HolderTest extends TestCase
     {
         return Holder::create(
             id: HolderId::make('770e8400-e29b-41d4-a716-446655440111'),
+            naturalPersonId: NaturalPersonId::make('0192f0c1-0000-7000-8000-0000000000aa'),
             name: new HolderName('Ada Lovelace'),
             birthDate: new BirthDate(new \DateTimeImmutable($birthDate, new \DateTimeZone('UTC'))),
             email: new Email('ada@example.com'),

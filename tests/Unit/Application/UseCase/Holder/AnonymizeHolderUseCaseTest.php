@@ -25,6 +25,7 @@ use App\Domain\ValueObject\Holder\HolderStatus;
 use App\Domain\ValueObject\Shared\Generic\BirthDate;
 use App\Domain\ValueObject\Shared\Identifier\DocumentId;
 use App\Domain\ValueObject\Shared\Identifier\HolderId;
+use App\Domain\ValueObject\Shared\Identifier\NaturalPersonId;
 use PHPUnit\Framework\TestCase;
 
 final class AnonymizeHolderUseCaseTest extends TestCase
@@ -75,9 +76,9 @@ final class AnonymizeHolderUseCaseTest extends TestCase
             'update anonymized',
             'commit',
         ], $calls);
-        self::assertSame(HolderStatus::Anonymized, $readModel->status);
-        self::assertSame(Holder::ANONYMIZED_NAME, $readModel->name->value);
-        self::assertStringEndsWith('@anonymized.invalid', $readModel->email->value);
+        self::assertSame(HolderStatus::Anonymized->value, $readModel->status);
+        self::assertSame(Holder::ANONYMIZED_NAME, $readModel->name);
+        self::assertStringEndsWith('@anonymized.invalid', $readModel->email);
     }
 
     public function testExecuteDeletesNothingWithoutAPendingErasureRequest(): void
@@ -183,6 +184,7 @@ final class AnonymizeHolderUseCaseTest extends TestCase
     {
         return Holder::create(
             HolderId::make(self::ID),
+            NaturalPersonId::make('0192f0c1-0000-7000-8000-0000000000aa'),
             HolderName::make('Jane Doe'),
             BirthDate::make('1990-07-14'),
             Email::make('jane@example.com'),

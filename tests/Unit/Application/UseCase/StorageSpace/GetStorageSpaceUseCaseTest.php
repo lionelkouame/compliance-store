@@ -12,6 +12,7 @@ use App\Domain\Port\Repository\StorageSpaceRepositoryInterface;
 use App\Domain\Port\Service\IdValidatorInterface;
 use App\Domain\ValueObject\Shared\Identifier\StorageSpaceId;
 use App\Domain\ValueObject\StorageSpace\StorageSpaceCode;
+use App\Domain\ValueObject\StorageSpace\StorageSpaceDescription;
 use App\Domain\ValueObject\StorageSpace\StorageSpaceName;
 use App\Domain\ValueObject\StorageSpace\StorageSpaceStatus;
 use PHPUnit\Framework\TestCase;
@@ -27,16 +28,17 @@ final class GetStorageSpaceUseCaseTest extends TestCase
             id: StorageSpaceId::fromString(self::ID),
             code: new StorageSpaceCode('EU-WEST-1'),
             name: new StorageSpaceName('EU West Primary'),
+            description: new StorageSpaceDescription('Primary storage space'),
         ));
 
         $readModel = $this->useCase($storageSpaces, validId: true)
             ->execute(new GetStorageSpaceRequest(self::ID))
             ->readModel;
 
-        self::assertSame(self::ID, $readModel->id->value);
-        self::assertSame('EU-WEST-1', $readModel->code->value);
-        self::assertSame('EU West Primary', $readModel->name->value);
-        self::assertSame(StorageSpaceStatus::Active, $readModel->status);
+        self::assertSame(self::ID, $readModel->id);
+        self::assertSame('EU-WEST-1', $readModel->code);
+        self::assertSame('EU West Primary', $readModel->name);
+        self::assertSame(StorageSpaceStatus::Active->value, $readModel->status);
     }
 
     public function testExecuteThrowsWhenStorageSpaceDoesNotExist(): void

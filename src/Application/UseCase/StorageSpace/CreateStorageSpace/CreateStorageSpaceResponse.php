@@ -4,10 +4,9 @@ declare(strict_types=1);
 
 namespace App\Application\UseCase\StorageSpace\CreateStorageSpace;
 
-use App\Application\UseCase\UseCaseResponseInterface;
-use App\Domain\ReadModel\StorageSpace\InfosStorageSpace;
+use App\Application\ReadModel\StorageSpace\InfosStorageSpace;
 
-final readonly class CreateStorageSpaceResponse implements UseCaseResponseInterface
+final readonly class CreateStorageSpaceResponse
 {
     public function __construct(
         public InfosStorageSpace $readModel,

@@ -4,14 +4,9 @@ declare(strict_types=1);
 
 namespace App\Application\UseCase\System\CheckSystemStatus;
 
-use App\Application\UseCase\UseCaseInterface;
-use App\Application\UseCase\UseCaseRequestInterface;
-use App\Domain\ReadModel\System\SystemStatus;
+use App\Application\ReadModel\System\SystemStatus;
 
-/**
- * @implements UseCaseInterface<CheckSystemStatusRequest, CheckSystemStatusResponse>
- */
-final readonly class CheckSystemStatusUseCase implements UseCaseInterface
+final readonly class CheckSystemStatusUseCase
 {
     public const string STATUS_OK = 'OK';
 
@@ -25,7 +20,7 @@ final readonly class CheckSystemStatusUseCase implements UseCaseInterface
         private string $version,
     ) {}
 
-    public function execute(UseCaseRequestInterface $storeDocumentRequest): CheckSystemStatusResponse
+    public function execute(CheckSystemStatusRequest $request): CheckSystemStatusResponse
     {
         return new CheckSystemStatusResponse(new SystemStatus(
             status: self::STATUS_OK,

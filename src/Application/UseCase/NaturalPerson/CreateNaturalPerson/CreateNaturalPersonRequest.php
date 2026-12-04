@@ -4,9 +4,8 @@ declare(strict_types=1);
 
 namespace App\Application\UseCase\NaturalPerson\CreateNaturalPerson;
 
-use App\Application\UseCase\UseCaseRequestInterface;
 
-final readonly class CreateNaturalPersonRequest implements UseCaseRequestInterface
+final readonly class CreateNaturalPersonRequest
 {
     public function __construct(
         public string $firstName,

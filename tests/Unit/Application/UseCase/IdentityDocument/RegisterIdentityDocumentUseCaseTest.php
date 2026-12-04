@@ -31,11 +31,11 @@ final class RegisterIdentityDocumentUseCaseTest extends TestCase
 
         $readModel = $this->useCase($identityDocuments)->execute($this->request())->readModel;
 
-        self::assertSame(self::ID, $readModel->id->value());
-        self::assertSame(IdentityDocumentType::Passport, $readModel->type);
-        self::assertSame('FRA', $readModel->country->value);
-        self::assertSame('18AB12345', $readModel->number->value);
-        self::assertSame('2035-01-31', (string) $readModel->expiresAt);
+        self::assertSame(self::ID, $readModel->id);
+        self::assertSame(IdentityDocumentType::Passport->value, $readModel->type);
+        self::assertSame('FRA', $readModel->country);
+        self::assertSame('18AB12345', $readModel->number);
+        self::assertSame('2035-01-31', $readModel->expiresAt);
     }
 
     public function testExecuteRejectsADuplicateDocument(): void

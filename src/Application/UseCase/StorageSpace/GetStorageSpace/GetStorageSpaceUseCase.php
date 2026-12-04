@@ -4,18 +4,13 @@ declare(strict_types=1);
 
 namespace App\Application\UseCase\StorageSpace\GetStorageSpace;
 
-use App\Application\UseCase\UseCaseInterface;
-use App\Application\UseCase\UseCaseRequestInterface;
 use App\Domain\Exception\StorageSpace\StorageSpaceNotFoundException;
 use App\Domain\Port\Repository\StorageSpaceRepositoryInterface;
 use App\Domain\Port\Service\IdValidatorInterface;
-use App\Domain\ReadModel\StorageSpace\InfosStorageSpace;
+use App\Application\ReadModel\StorageSpace\InfosStorageSpace;
 use App\Domain\ValueObject\Shared\Identifier\StorageSpaceId;
 
-/**
- * @implements UseCaseInterface<GetStorageSpaceRequest, GetStorageSpaceResponse>
- */
-final readonly class GetStorageSpaceUseCase implements UseCaseInterface
+final readonly class GetStorageSpaceUseCase
 {
     public function __construct(
         private StorageSpaceRepositoryInterface $storageSpaces,
@@ -25,14 +20,14 @@ final readonly class GetStorageSpaceUseCase implements UseCaseInterface
     /**
      * @throws StorageSpaceNotFoundException when the id is malformed or matches no storage space
      */
-    public function execute(UseCaseRequestInterface $storeDocumentRequest): GetStorageSpaceResponse
+    public function execute(GetStorageSpaceRequest $request): GetStorageSpaceResponse
     {
         // An id that is not even a valid UUID cannot match anything: it is "not found".
-        if (!$this->idValidator->isValid($storeDocumentRequest->id)) {
+        if (!$this->idValidator->isValid($request->id)) {
             throw new StorageSpaceNotFoundException();
         }
 
-        $storageSpace = $this->storageSpaces->getById(StorageSpaceId::fromString($storeDocumentRequest->id)); // @phpstan-ignore missingType.checkedException (id validated above)
+        $storageSpace = $this->storageSpaces->getById(StorageSpaceId::fromString($request->id)); // @phpstan-ignore missingType.checkedException (id validated above)
 
         return new GetStorageSpaceResponse(
             InfosStorageSpace::fromEntity($storageSpace),

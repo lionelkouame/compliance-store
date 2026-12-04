@@ -30,17 +30,19 @@ final readonly class CreateHolderProcessor implements ProcessorInterface
         $this->validator->validate($data);
 
         Assert::string($data->holderName);
+        Assert::string($data->naturalPersonId);
         Assert::string($data->birthDate);
         Assert::string($data->email);
 
         $useCaseResponse = $this->useCase->execute(new CreateHolderRequest(
             holderName: $data->holderName,
+            naturalPersonId: $data->naturalPersonId,
             birthDate: $data->birthDate,
             email: $data->email,
         ));
 
         return new CreateHolderOutput(
-            identifier: $useCaseResponse->readModel->id->value(),
+            identifier: $useCaseResponse->readModel->id,
         );
     }
 }

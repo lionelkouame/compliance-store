@@ -14,6 +14,7 @@ use App\Domain\Exception\StorageSpace\StorageSpaceCodeAlreadyExistsException;
 use App\Domain\Port\Repository\StorageSpaceRepositoryInterface;
 use App\Domain\ValueObject\Shared\Identifier\StorageSpaceId;
 use App\Domain\ValueObject\StorageSpace\StorageSpaceCode;
+use App\Domain\ValueObject\StorageSpace\StorageSpaceDescription;
 use App\Domain\ValueObject\StorageSpace\StorageSpaceName;
 use App\Domain\ValueObject\StorageSpace\StorageSpaceStatus;
 use PHPUnit\Framework\TestCase;
@@ -47,12 +48,13 @@ final class CreateStorageSpaceUseCaseTest extends TestCase
         $readModel = $useCase->execute(new CreateStorageSpaceRequest(
             code: 'EU-WEST-1',
             name: 'EU West Primary',
+            description: 'Primary storage space',
         ))->readModel;
 
-        self::assertSame('660e8400-e29b-41d4-a716-446655440000', $readModel->id->value);
-        self::assertSame('EU-WEST-1', $readModel->code->value);
-        self::assertSame('EU West Primary', $readModel->name->value);
-        self::assertSame(StorageSpaceStatus::Active, $readModel->status);
+        self::assertSame('660e8400-e29b-41d4-a716-446655440000', $readModel->id);
+        self::assertSame('EU-WEST-1', $readModel->code);
+        self::assertSame('EU West Primary', $readModel->name);
+        self::assertSame(StorageSpaceStatus::Active->value, $readModel->status);
     }
 
     public function testExecuteRejectsADuplicateCode(): void
@@ -61,6 +63,7 @@ final class CreateStorageSpaceUseCaseTest extends TestCase
             id: StorageSpaceId::fromString('660e8400-e29b-41d4-a716-446655440000'),
             code: new StorageSpaceCode('EU-WEST-1'),
             name: new StorageSpaceName('EU West Primary'),
+            description: new StorageSpaceDescription('Primary storage space'),
         );
 
         $storageSpaces = $this->createMock(StorageSpaceRepositoryInterface::class);
@@ -83,6 +86,7 @@ final class CreateStorageSpaceUseCaseTest extends TestCase
         $useCase->execute(new CreateStorageSpaceRequest(
             code: 'EU-WEST-1',
             name: 'Another name',
+            description: 'Primary storage space',
         ));
     }
 }

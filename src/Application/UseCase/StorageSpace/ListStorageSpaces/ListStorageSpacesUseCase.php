@@ -4,22 +4,17 @@ declare(strict_types=1);
 
 namespace App\Application\UseCase\StorageSpace\ListStorageSpaces;
 
-use App\Application\UseCase\UseCaseInterface;
-use App\Application\UseCase\UseCaseRequestInterface;
 use App\Domain\Entity\StorageSpace;
 use App\Domain\Port\Repository\StorageSpaceRepositoryInterface;
-use App\Domain\ReadModel\StorageSpace\InfosStorageSpace;
+use App\Application\ReadModel\StorageSpace\InfosStorageSpace;
 
-/**
- * @implements UseCaseInterface<ListStorageSpacesRequest, ListStorageSpacesResponse>
- */
-final readonly class ListStorageSpacesUseCase implements UseCaseInterface
+final readonly class ListStorageSpacesUseCase
 {
     public function __construct(
         private StorageSpaceRepositoryInterface $storageSpaces,
     ) {}
 
-    public function execute(UseCaseRequestInterface $storeDocumentRequest): ListStorageSpacesResponse
+    public function execute(ListStorageSpacesRequest $request): ListStorageSpacesResponse
     {
         return new ListStorageSpacesResponse(array_map(
             static fn (StorageSpace $storageSpace): InfosStorageSpace => InfosStorageSpace::fromEntity($storageSpace),

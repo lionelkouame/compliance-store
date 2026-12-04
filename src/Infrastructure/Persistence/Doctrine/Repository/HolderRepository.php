@@ -43,13 +43,13 @@ final class HolderRepository extends ServiceEntityRepository implements HolderRe
 
     public function findByNaturalPersonId(NaturalPersonId $naturalPersonId): ?Holder
     {
-        return $this->findOneBy(['natural_person_id' => $naturalPersonId]);
+        return $this->findOneBy(['naturalPersonId' => $naturalPersonId]);
     }
 
     /**
      * A concurrent insert of the same email passes the use case check but is
      * rejected by the unique index on holder.email: reported as 409.
-     * @throws HolderAlreadyExistsException when the email is already taken
+     * @throws HolderAlreadyExistsException when the email is already taken, or the natural person already has a holder
      */
     public function add(Holder $holder): void
     {
@@ -58,8 +58,11 @@ final class HolderRepository extends ServiceEntityRepository implements HolderRe
 
         try {
             $entityManager->flush();
-        } catch (UniqueConstraintViolationException) {
-            throw new HolderAlreadyExistsException();
+        } catch (UniqueConstraintViolationException $violation) {
+            // Deux index uniques (email, natural_person_id) : le message de la base nomme la colonne en cause.
+            throw str_contains($violation->getMessage(), 'natural_person_id')
+                ? HolderAlreadyExistsException::forNaturalPerson()
+                : new HolderAlreadyExistsException();
         }
     }
 

@@ -5,22 +5,17 @@ declare(strict_types=1);
 namespace App\Application\UseCase\NaturalPerson\CreateNaturalPerson;
 
 use App\Application\Port\Service\GeneratorInterface;
-use App\Application\UseCase\UseCaseInterface;
-use App\Application\UseCase\UseCaseRequestInterface;
 use App\Domain\Entity\NaturalPerson;
 use App\Domain\Exception\InvalidValueException;
 use App\Domain\Port\Repository\NaturalPersonRepositoryInterface;
-use App\Domain\ReadModel\NaturalPerson\IdentifierNaturalPerson;
+use App\Application\ReadModel\NaturalPerson\IdentifierNaturalPerson;
 use App\Domain\ValueObject\NaturalPerson\FirstName;
 use App\Domain\ValueObject\NaturalPerson\Gender;
 use App\Domain\ValueObject\NaturalPerson\LastName;
 use App\Domain\ValueObject\Shared\Generic\BirthDate;
 use App\Domain\ValueObject\Shared\Identifier\NaturalPersonId;
 
-/**
- * @implements UseCaseInterface<CreateNaturalPersonRequest, CreateNaturalPersonResponse>
- */
-final readonly class CreateNaturalPersonUseCase implements UseCaseInterface
+final readonly class CreateNaturalPersonUseCase
 {
     public function __construct(
         private GeneratorInterface $generatorUuid,
@@ -30,13 +25,13 @@ final readonly class CreateNaturalPersonUseCase implements UseCaseInterface
     /**
      * @throws InvalidValueException when a field breaks a value object invariant
      */
-    public function execute(UseCaseRequestInterface $storeDocumentRequest): CreateNaturalPersonResponse
+    public function execute(CreateNaturalPersonRequest $request): CreateNaturalPersonResponse
     {
         $naturalPersonId = NaturalPersonId::make($this->generatorUuid->generate());
-        $gender = Gender::fromNullable($storeDocumentRequest->gender);
-        $firstName = FirstName::make($storeDocumentRequest->firstName);
-        $lastName = LastName::make($storeDocumentRequest->lastName);
-        $birthDate = BirthDate::make($storeDocumentRequest->birthday);
+        $gender = Gender::fromNullable($request->gender);
+        $firstName = FirstName::make($request->firstName);
+        $lastName = LastName::make($request->lastName);
+        $birthDate = BirthDate::make($request->birthday);
 
         $naturalPerson = NaturalPerson::create(
             $naturalPersonId,
@@ -49,7 +44,7 @@ final readonly class CreateNaturalPersonUseCase implements UseCaseInterface
         $this->naturalPersonRepository->add($naturalPerson);
 
         return new CreateNaturalPersonResponse(
-            new IdentifierNaturalPerson($naturalPersonId),
+            new IdentifierNaturalPerson($naturalPersonId->value()),
         );
     }
 }

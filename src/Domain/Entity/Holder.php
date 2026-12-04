@@ -88,6 +88,7 @@ final readonly class Holder
 
         return new self(
             id: $this->id,
+            naturalPersonId: $this->naturalPersonId,
             name: $this->name,
             birthDate: $this->birthDate,
             status: HolderStatus::ErasureRequested,
@@ -124,6 +125,7 @@ final readonly class Holder
 
         return new self(
             id: $this->id,
+            naturalPersonId: $this->naturalPersonId,
             name: new HolderName(self::ANONYMIZED_NAME), // @phpstan-ignore missingType.checkedException (libellé constant valide)
             birthDate: new BirthDate($this->birthDate->value->setDate((int) $this->birthDate->value->format('Y'), 1, 1)), // @phpstan-ignore missingType.checkedException (antérieure ou égale à une date déjà passée)
             status: HolderStatus::Anonymized,

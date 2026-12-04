@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace App\Domain\ReadModel\System;
+namespace App\Application\ReadModel\System;
 
 final readonly class SystemStatus
 {

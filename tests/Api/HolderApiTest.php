@@ -10,10 +10,13 @@ use Doctrine\ORM\EntityManagerInterface;
 
 final class HolderApiTest extends ApiTestCase
 {
+    use SeedsNaturalPerson;
+
     protected static ?bool $alwaysBootKernel = true;
 
     private const HOLDER = [
         'holderName' => 'Jane Doe',
+        'naturalPersonId' => self::NATURAL_PERSON_ID,
         'birthDate' => '1990-01-01',
         'email' => 'jane@example.com',
     ];
@@ -24,6 +27,8 @@ final class HolderApiTest extends ApiTestCase
 
         $entityManager = self::getContainer()->get(EntityManagerInterface::class);
         $entityManager->createQuery('DELETE FROM '.Holder::class)->execute();
+
+        $this->seedNaturalPerson();
     }
 
     public function testItCreatesAHolder(): void
@@ -167,7 +172,7 @@ final class HolderApiTest extends ApiTestCase
     {
         $response = static::createClient()->request('POST', '/api/v1/holders', [
             'headers' => ['Content-Type' => 'application/json'],
-            'json' => ['holderName' => 'Jane Doe', 'birthDate' => '1990-01-01'],
+            'json' => ['holderName' => 'Jane Doe', 'naturalPersonId' => self::NATURAL_PERSON_ID, 'birthDate' => '1990-01-01'],
         ]);
 
         self::assertResponseStatusCodeSame(422);
@@ -192,5 +197,32 @@ final class HolderApiTest extends ApiTestCase
         ]);
 
         self::assertResponseStatusCodeSame(422);
+    }
+
+    public function testItRejectsAnUnknownNaturalPerson(): void
+    {
+        static::createClient()->request('POST', '/api/v1/holders', [
+            'headers' => ['Content-Type' => 'application/json'],
+            'json' => ['naturalPersonId' => '0192f0c1-0000-7000-8000-0000000000ff'] + self::HOLDER,
+        ]);
+
+        self::assertResponseStatusCodeSame(404);
+    }
+
+    public function testItRejectsASecondHolderForTheSameNaturalPerson(): void
+    {
+        $client = static::createClient();
+
+        $client->request('POST', '/api/v1/holders', [
+            'headers' => ['Content-Type' => 'application/json'],
+            'json' => self::HOLDER,
+        ]);
+        self::assertResponseStatusCodeSame(201);
+
+        $client->request('POST', '/api/v1/holders', [
+            'headers' => ['Content-Type' => 'application/json'],
+            'json' => ['email' => 'other@example.com'] + self::HOLDER,
+        ]);
+        self::assertResponseStatusCodeSame(409);
     }
 }

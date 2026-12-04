@@ -5,19 +5,14 @@ declare(strict_types=1);
 namespace App\Application\UseCase\Document\StoreDocument;
 
 use App\Application\Service\Document\DocumentVault;
-use App\Application\UseCase\UseCaseInterface;
-use App\Application\UseCase\UseCaseRequestInterface;
 use App\Domain\Entity\Holder;
 use App\Domain\Exception\Document\UnknownDocumentHolderException;
 use App\Domain\Port\Repository\HolderRepositoryInterface;
 use App\Domain\Port\Service\IdValidatorInterface;
-use App\Domain\ReadModel\Document\InfosDocument;
+use App\Application\ReadModel\Document\InfosDocument;
 use App\Domain\ValueObject\Shared\Identifier\HolderId;
 
-/**
- * @implements UseCaseInterface<StoreDocumentRequest, StoreDocumentResponse>
- */
-final readonly class StoreDocumentUseCase implements UseCaseInterface
+final readonly class StoreDocumentUseCase
 {
     public function __construct(
         private DocumentVault $vault,
@@ -27,22 +22,15 @@ final readonly class StoreDocumentUseCase implements UseCaseInterface
 
     /**
      * @throws UnknownDocumentHolderException|\Throwable when the holder id is malformed or matches no holder
-     *
-     * @var  StoreDocumentRequest $storeDocumentRequest
      */
-    public function execute(UseCaseRequestInterface $storeDocumentRequest): StoreDocumentResponse
+    public function execute(StoreDocumentRequest $request): StoreDocumentResponse
     {
         // Resolved first: nothing is encrypted or stored for an unknown holder.
-        $holder = $this->findHolder($storeDocumentRequest->holderId);
+        $holder = $this->findHolder($request->holderId);
 
-        $document = $this->vault->store($holder->id(), $storeDocumentRequest->content);
+        $document = $this->vault->store($holder->id(), $request->content);
 
-        return new StoreDocumentResponse(new InfosDocument(
-            id: $document->id(),
-            holderId: $document->holderId(),
-            fileHash: $document->fileHash(),
-            createdAt: $document->createdAt(),
-        ));
+        return new StoreDocumentResponse(InfosDocument::fromEntity($document));
     }
 
     /**

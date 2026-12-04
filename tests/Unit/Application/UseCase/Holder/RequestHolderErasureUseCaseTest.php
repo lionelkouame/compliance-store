@@ -18,6 +18,7 @@ use App\Domain\ValueObject\Holder\HolderName;
 use App\Domain\ValueObject\Holder\HolderStatus;
 use App\Domain\ValueObject\Shared\Generic\BirthDate;
 use App\Domain\ValueObject\Shared\Identifier\HolderId;
+use App\Domain\ValueObject\Shared\Identifier\NaturalPersonId;
 use PHPUnit\Framework\TestCase;
 
 final class RequestHolderErasureUseCaseTest extends TestCase
@@ -43,7 +44,7 @@ final class RequestHolderErasureUseCaseTest extends TestCase
 
         $readModel = $this->useCase($holders, $publisher)->execute(new RequestHolderErasureRequest(self::ID))->readModel;
 
-        self::assertSame(HolderStatus::ErasureRequested, $readModel->status);
+        self::assertSame(HolderStatus::ErasureRequested->value, $readModel->status);
         self::assertNotNull($readModel->erasureRequestedAt);
     }
 
@@ -94,6 +95,7 @@ final class RequestHolderErasureUseCaseTest extends TestCase
     {
         return Holder::create(
             HolderId::make(self::ID),
+            NaturalPersonId::make('0192f0c1-0000-7000-8000-0000000000aa'),
             HolderName::make('Jane Doe'),
             BirthDate::make('1990-07-14'),
             Email::make('jane@example.com'),

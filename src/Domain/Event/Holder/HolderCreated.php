@@ -43,6 +43,11 @@ final readonly class HolderCreated implements DomainEvent
         return $this->holderId;
     }
 
+    public function naturalPersonId(): NaturalPersonId
+    {
+        return $this->naturalPersonId;
+    }
+
     public function email(): Email
     {
         return $this->email;

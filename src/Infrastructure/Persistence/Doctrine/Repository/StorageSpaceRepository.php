@@ -40,7 +40,7 @@ final class StorageSpaceRepository extends ServiceEntityRepository implements St
         try {
             $entityManager->flush();
         } catch (UniqueConstraintViolationException) {
-            throw StorageSpaceCodeAlreadyExistsException::withCode($storageSpace->code);
+            throw StorageSpaceCodeAlreadyExistsException::withCode($storageSpace->code());
         }
     }
 
@@ -60,8 +60,8 @@ final class StorageSpaceRepository extends ServiceEntityRepository implements St
         $updated = $this->getEntityManager()->getConnection()->executeStatement(
             'UPDATE storage_space SET status = :status WHERE id = :id AND status = :expectedStatus',
             [
-                'status' => $storageSpace->status->value,
-                'id' => $storageSpace->id->value,
+                'status' => $storageSpace->status()->value,
+                'id' => $storageSpace->id()->value,
                 'expectedStatus' => $expectedStatus->value,
             ],
         );
@@ -69,7 +69,7 @@ final class StorageSpaceRepository extends ServiceEntityRepository implements St
         $this->getEntityManager()->clear();
 
         if (0 === $updated) {
-            throw InvalidStorageSpaceStatusTransitionException::concurrentChange($storageSpace->status);
+            throw InvalidStorageSpaceStatusTransitionException::concurrentChange($storageSpace->status());
         }
     }
 

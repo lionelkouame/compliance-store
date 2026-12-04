@@ -1,10 +1,24 @@
+# Règle de dépendance de la Clean Architecture, vérifiée par `make deptrac`.
+#
+# - Le Domaine ne dépend de rien, pas même d'une bibliothèque tierce.
+# - L'Application ne dépend que du Domaine.
+# - Chaque adaptateur d'Infrastructure est une couche à part : il ne peut pas
+#   dépendre d'un autre adaptateur, et n'a accès qu'aux bibliothèques dont il
+#   a réellement besoin.
+# - La Présentation ne voit que l'Application : jamais le Domaine.
+#
+# Toute classe à namespace hors de App\ tombe dans une couche « vendor » ; la
+# commande est lancée avec --fail-on-uncovered pour qu'aucune dépendance
+# n'échappe à l'analyse.
 parameters:
   paths:
     - ./src
   exclude_files:
     - '#.*/vendor/.*#'
+    - '#.*/Persistence/Doctrine/Migrations/.*#'
 
   layers:
+    # —— Cœur ————————————————————————————————————————————————————————————
     - name: Domain
       collectors:
         - type: classLike
@@ -15,11 +29,48 @@ parameters:
         - type: classLike
           value: ^App\\Application\\.*
 
-    - name: Infrastructure
+    # —— Adaptateurs (Infrastructure) ————————————————————————————————————
+    - name: Presentation
       collectors:
         - type: classLike
-          value: ^App\\Infrastructure\\.*
+          value: ^App\\Infrastructure\\Presentation\\.*
 
+    - name: Persistence
+      collectors:
+        - type: classLike
+          value: ^App\\Infrastructure\\Persistence\\.*
+
+    - name: Storage
+      collectors:
+        - type: classLike
+          value: ^App\\Infrastructure\\Storage\\.*
+
+    - name: Encryption
+      collectors:
+        - type: classLike
+          value: ^App\\Infrastructure\\Encryption\\.*
+
+    - name: Identity
+      collectors:
+        - type: classLike
+          value: ^App\\Infrastructure\\Identity\\.*
+
+    - name: Event
+      collectors:
+        - type: classLike
+          value: ^App\\Infrastructure\\Event\\.*
+
+    - name: Workflow
+      collectors:
+        - type: classLike
+          value: ^App\\Infrastructure\\Workflow\\.*
+
+    - name: Kernel
+      collectors:
+        - type: classLike
+          value: ^App\\Kernel$
+
+    # —— Bibliothèques tierces ———————————————————————————————————————————
     - name: Symfony
       collectors:
         - type: classLike
@@ -35,13 +86,62 @@ parameters:
         - type: classLike
           value: ^ApiPlatform\\.*
 
+    - name: Flysystem
+      collectors:
+        - type: classLike
+          value: ^League\\Flysystem\\.*
+
+    - name: Psr
+      collectors:
+        - type: classLike
+          value: ^Psr\\.*
+
+    - name: Assert
+      collectors:
+        - type: classLike
+          value: ^Webmozart\\Assert\\.*
+
+    # Attrape-tout : une bibliothèque non listée ci-dessus n'est autorisée
+    # nulle part tant qu'elle n'a pas sa propre couche.
+    - name: OtherVendor
+      collectors:
+        - type: classLike
+          value: ^(?!App\\|Symfony\\|Doctrine\\|ApiPlatform\\|League\\Flysystem\\|Psr\\|Webmozart\\Assert\\)[A-Za-z0-9_]+\\.*
+
   ruleset:
     Domain: []
     Application:
       - Domain
-    Infrastructure:
+    Presentation:
+      - Application
+      - ApiPlatform
+      - Symfony
+      - Assert
+    Persistence:
+      - Domain
+      - Application
+      - Doctrine
+      - Assert
+    Storage:
+      - Domain
+      - Application
+      - Flysystem
+    Encryption:
+      - Domain
+      - Application
+    Identity:
       - Domain
       - Application
       - Symfony
-      - Doctrine
-      - ApiPlatform
+    Event:
+      - Domain
+      - Application
+      - Symfony
+      - Psr
+    Workflow:
+      - Domain
+      - Application
+      - Symfony
+      - Psr
+    Kernel:
+      - Symfony

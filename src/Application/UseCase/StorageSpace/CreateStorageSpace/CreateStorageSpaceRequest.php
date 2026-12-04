@@ -4,9 +4,8 @@ declare(strict_types=1);
 
 namespace App\Application\UseCase\StorageSpace\CreateStorageSpace;
 
-use App\Application\UseCase\UseCaseRequestInterface;
 
-final readonly class CreateStorageSpaceRequest implements UseCaseRequestInterface
+final readonly class CreateStorageSpaceRequest
 {
     public function __construct(
         public string $code,

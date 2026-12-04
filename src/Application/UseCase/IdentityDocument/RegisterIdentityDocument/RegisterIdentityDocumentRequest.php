@@ -4,9 +4,8 @@ declare(strict_types=1);
 
 namespace App\Application\UseCase\IdentityDocument\RegisterIdentityDocument;
 
-use App\Application\UseCase\UseCaseRequestInterface;
 
-final readonly class RegisterIdentityDocumentRequest implements UseCaseRequestInterface
+final readonly class RegisterIdentityDocumentRequest
 {
     /**
      * @param string $expiresAt date in Y-m-d format

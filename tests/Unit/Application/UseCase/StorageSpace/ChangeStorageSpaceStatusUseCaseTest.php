@@ -14,6 +14,7 @@ use App\Domain\Port\Repository\StorageSpaceRepositoryInterface;
 use App\Domain\Port\Service\IdValidatorInterface;
 use App\Domain\ValueObject\Shared\Identifier\StorageSpaceId;
 use App\Domain\ValueObject\StorageSpace\StorageSpaceCode;
+use App\Domain\ValueObject\StorageSpace\StorageSpaceDescription;
 use App\Domain\ValueObject\StorageSpace\StorageSpaceName;
 use App\Domain\ValueObject\StorageSpace\StorageSpaceStatus;
 use PHPUnit\Framework\TestCase;
@@ -26,12 +27,13 @@ final class ChangeStorageSpaceStatusUseCaseTest extends TestCase
             id: StorageSpaceId::fromString('660e8400-e29b-41d4-a716-446655440000'),
             code: new StorageSpaceCode('EU-WEST-1'),
             name: new StorageSpaceName('EU West Primary'),
+            description: new StorageSpaceDescription('Primary storage space'),
         );
 
         $storageSpaces = $this->createMock(StorageSpaceRepositoryInterface::class);
         $storageSpaces->method('getById')->willReturn($existing);
         $storageSpaces->expects(self::once())->method('update')
-            ->with(self::callback(static fn (StorageSpace $s) => StorageSpaceStatus::Archived === $s->status));
+            ->with(self::callback(static fn (StorageSpace $s) => StorageSpaceStatus::Archived === $s->status()));
 
         $idValidator = $this->createStub(IdValidatorInterface::class);
         $idValidator->method('isValid')->willReturn(true);
@@ -46,8 +48,8 @@ final class ChangeStorageSpaceStatusUseCaseTest extends TestCase
             status: 'archived',
         ));
 
-        self::assertSame(StorageSpaceStatus::Archived, $response->readModel->status);
-        self::assertSame('EU-WEST-1', $response->readModel->code->value);
+        self::assertSame(StorageSpaceStatus::Archived->value, $response->readModel->status);
+        self::assertSame('EU-WEST-1', $response->readModel->code);
     }
 
     public function testExecuteThrowsWhenStorageSpaceDoesNotExist(): void
@@ -78,6 +80,7 @@ final class ChangeStorageSpaceStatusUseCaseTest extends TestCase
             id: StorageSpaceId::fromString('660e8400-e29b-41d4-a716-446655440000'),
             code: new StorageSpaceCode('EU-WEST-1'),
             name: new StorageSpaceName('EU West Primary'),
+            description: new StorageSpaceDescription('Primary storage space'),
         );
 
         $storageSpaces = $this->createMock(StorageSpaceRepositoryInterface::class);
@@ -128,6 +131,7 @@ final class ChangeStorageSpaceStatusUseCaseTest extends TestCase
             id: StorageSpaceId::fromString('660e8400-e29b-41d4-a716-446655440000'),
             code: new StorageSpaceCode('EU-WEST-1'),
             name: new StorageSpaceName('EU West Primary'),
+            description: new StorageSpaceDescription('Primary storage space'),
         )->withStatus(StorageSpaceStatus::Archived);
 
         $storageSpaces = $this->createMock(StorageSpaceRepositoryInterface::class);

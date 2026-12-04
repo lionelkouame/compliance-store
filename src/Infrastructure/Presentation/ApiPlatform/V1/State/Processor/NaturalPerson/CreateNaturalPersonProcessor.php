@@ -42,7 +42,7 @@ final readonly class CreateNaturalPersonProcessor implements ProcessorInterface
         ));
 
         return new CreateNaturalPersonOutput(
-            identifier: $useCaseResponse->readModel->id->value(),
+            identifier: $useCaseResponse->readModel->id,
         );
     }
 }

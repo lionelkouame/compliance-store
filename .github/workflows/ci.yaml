@@ -73,7 +73,7 @@ jobs:
       - name: Install Composer dependencies
         run: composer install --no-progress --no-interaction
       - name: Deptrac (Clean Architecture layers)
-        run: vendor/bin/deptrac analyse --config-file=deptrac.yaml --no-interaction
+        run: vendor/bin/deptrac analyse --config-file=deptrac.yaml --no-interaction --fail-on-uncovered
       - name: PHPStan
         run: vendor/bin/phpstan analyse --no-interaction --memory-limit=512M
       - name: Lint Code Base

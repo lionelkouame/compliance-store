@@ -14,6 +14,7 @@ use App\Domain\ValueObject\Holder\HolderName;
 use App\Domain\ValueObject\Holder\HolderStatus;
 use App\Domain\ValueObject\Shared\Generic\BirthDate;
 use App\Domain\ValueObject\Shared\Identifier\HolderId;
+use App\Domain\ValueObject\Shared\Identifier\NaturalPersonId;
 use PHPUnit\Framework\TestCase;
 
 final class GetHolderByEmailUseCaseTest extends TestCase
@@ -23,6 +24,7 @@ final class GetHolderByEmailUseCaseTest extends TestCase
         $holders = $this->createStub(HolderRepositoryInterface::class);
         $holders->method('findByEmail')->willReturn(Holder::create(
             HolderId::make('01a17b0e-e559-7fc6-b4e1-4b96eaa3262c'),
+            NaturalPersonId::make('0192f0c1-0000-7000-8000-0000000000aa'),
             HolderName::make('Jane Doe'),
             BirthDate::make('1990-01-01'),
             Email::make('jane@example.com'),
@@ -32,11 +34,11 @@ final class GetHolderByEmailUseCaseTest extends TestCase
             ->execute(new GetHolderByEmailRequest('jane@example.com'))
             ->readModel;
 
-        self::assertSame('01a17b0e-e559-7fc6-b4e1-4b96eaa3262c', $readModel->id->value());
-        self::assertSame('Jane Doe', $readModel->name->value);
-        self::assertSame('1990-01-01', (string) $readModel->birthDate);
-        self::assertSame('jane@example.com', $readModel->email->value);
-        self::assertSame(HolderStatus::Active, $readModel->status);
+        self::assertSame('01a17b0e-e559-7fc6-b4e1-4b96eaa3262c', $readModel->id);
+        self::assertSame('Jane Doe', $readModel->name);
+        self::assertSame('1990-01-01', $readModel->birthDate);
+        self::assertSame('jane@example.com', $readModel->email);
+        self::assertSame(HolderStatus::Active->value, $readModel->status);
         self::assertNull($readModel->erasureRequestedAt);
     }
 

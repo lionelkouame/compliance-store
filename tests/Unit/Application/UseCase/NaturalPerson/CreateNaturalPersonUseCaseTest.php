@@ -32,7 +32,7 @@ final class CreateNaturalPersonUseCaseTest extends TestCase
             gender: 'female',
         ));
 
-        self::assertSame(self::ID, $response->readModel->id->value());
+        self::assertSame(self::ID, $response->readModel->id);
     }
 
     public function testExecuteDefaultsToAnUnspecifiedGender(): void

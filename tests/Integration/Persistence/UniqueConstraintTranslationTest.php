@@ -21,9 +21,11 @@ use App\Domain\ValueObject\IdentityDocument\IdentityDocumentNumber;
 use App\Domain\ValueObject\Shared\Generic\BirthDate;
 use App\Domain\ValueObject\Shared\Generic\CountryCode;
 use App\Domain\ValueObject\Shared\Identifier\HolderId;
+use App\Domain\ValueObject\Shared\Identifier\NaturalPersonId;
 use App\Domain\ValueObject\Shared\Identifier\IdentityDocumentId;
 use App\Domain\ValueObject\Shared\Identifier\StorageSpaceId;
 use App\Domain\ValueObject\StorageSpace\StorageSpaceCode;
+use App\Domain\ValueObject\StorageSpace\StorageSpaceDescription;
 use App\Domain\ValueObject\StorageSpace\StorageSpaceName;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Bundle\FrameworkBundle\Test\KernelTestCase;
@@ -89,6 +91,7 @@ final class UniqueConstraintTranslationTest extends KernelTestCase
             id: StorageSpaceId::fromString(Uuid::v7()->toRfc4122()),
             code: new StorageSpaceCode($code),
             name: new StorageSpaceName('EU West Primary'),
+            description: new StorageSpaceDescription('Primary storage space'),
         );
     }
 
@@ -107,6 +110,7 @@ final class UniqueConstraintTranslationTest extends KernelTestCase
     {
         return Holder::create(
             HolderId::make(Uuid::v7()->toRfc4122()),
+            NaturalPersonId::make(Uuid::v7()->toRfc4122()),
             HolderName::make('Jane Doe'),
             BirthDate::make('1990-01-01'),
             Email::make($email),

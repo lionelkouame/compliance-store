@@ -8,7 +8,7 @@ use ApiPlatform\Metadata\Operation;
 use ApiPlatform\State\ProviderInterface;
 use App\Application\UseCase\StorageSpace\ListStorageSpaces\ListStorageSpacesRequest;
 use App\Application\UseCase\StorageSpace\ListStorageSpaces\ListStorageSpacesUseCase;
-use App\Domain\ReadModel\StorageSpace\InfosStorageSpace;
+use App\Application\ReadModel\StorageSpace\InfosStorageSpace;
 use App\Infrastructure\Presentation\ApiPlatform\V1\Resource\StorageSpace\StorageSpaceOutput;
 
 /**
