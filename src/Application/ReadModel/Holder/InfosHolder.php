@@ -31,10 +31,10 @@ final readonly class InfosHolder
         return new self(
             id: $holder->id()->value(),
             naturalPersonId: $holder->naturalPersonId()->value(),
-            name: $holder->name()->value,
+            name: $holder->name()->value(),
             birthDate: (string) $holder->birthDate(),
             status: $holder->status()->value,
-            email: $holder->email()->value,
+            email: $holder->email()->value(),
             createdAt: $holder->createdAt(),
             consentCollectedAt: $holder->consentCollectedAt(),
             erasureRequestedAt: $holder->erasureRequestedAt(),

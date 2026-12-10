@@ -27,7 +27,7 @@ final readonly class GetStorageSpaceUseCase
             throw new StorageSpaceNotFoundException();
         }
 
-        $storageSpace = $this->storageSpaces->getById(StorageSpaceId::fromString($request->id)); // @phpstan-ignore missingType.checkedException (id validated above)
+        $storageSpace = $this->storageSpaces->getById(StorageSpaceId::make($request->id)); // @phpstan-ignore missingType.checkedException (id validated above)
 
         return new GetStorageSpaceResponse(
             InfosStorageSpace::fromEntity($storageSpace),

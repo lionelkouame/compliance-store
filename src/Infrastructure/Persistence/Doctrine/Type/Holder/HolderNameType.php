@@ -14,7 +14,7 @@ final class HolderNameType extends StringType
 
     public function convertToPHPValue(mixed $value, AbstractPlatform $platform): ?HolderName
     {
-        return \is_string($value) ?  new HolderName($value) : null;
+        return \is_string($value) ?  HolderName::make($value) : null;
     }
 
     public function convertToDatabaseValue(mixed $value, AbstractPlatform $platform): ?string
@@ -23,6 +23,6 @@ final class HolderNameType extends StringType
             return null;
         }
 
-        return $value instanceof HolderName ? $value->value : (\is_string($value) ? $value : null);
+        return $value instanceof HolderName ? $value->value() : (\is_string($value) ? $value : null);
     }
 }

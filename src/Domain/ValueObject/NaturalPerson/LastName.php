@@ -11,8 +11,8 @@ final readonly class LastName
     /**
      * @throws InvalidValueException when the last name is empty or too long
      */
-    public function __construct(
-        public string $value,
+    private function __construct(
+        private string $value,
     ) {
         $trimmed = trim($this->value);
 
@@ -25,6 +25,19 @@ final readonly class LastName
         }
     }
 
+    /**
+     * @throws InvalidValueException when the last name is empty or too long
+     */
+    public static function make(string $value): self
+    {
+        return new self($value);
+    }
+
+    public function value(): string
+    {
+        return $this->value;
+    }
+
     public function equals(self $other): bool
     {
         return $this->value === $other->value;
@@ -33,13 +46,5 @@ final readonly class LastName
     public function __toString(): string
     {
         return $this->value;
-    }
-
-    /**
-     * @throws InvalidValueException when the last name is empty or too long
-     */
-    public static function make(string $value): self
-    {
-        return new self($value);
     }
 }

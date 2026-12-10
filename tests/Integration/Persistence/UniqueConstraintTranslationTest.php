@@ -88,10 +88,10 @@ final class UniqueConstraintTranslationTest extends KernelTestCase
     private function storageSpace(string $code): StorageSpace
     {
         return StorageSpace::create(
-            id: StorageSpaceId::fromString(Uuid::v7()->toRfc4122()),
-            code: new StorageSpaceCode($code),
-            name: new StorageSpaceName('EU West Primary'),
-            description: new StorageSpaceDescription('Primary storage space'),
+            id: StorageSpaceId::make(Uuid::v7()->toRfc4122()),
+            code: StorageSpaceCode::make($code),
+            name: StorageSpaceName::make('EU West Primary'),
+            description: StorageSpaceDescription::make('Primary storage space'),
         );
     }
 
@@ -100,8 +100,8 @@ final class UniqueConstraintTranslationTest extends KernelTestCase
         return IdentityDocument::create(
             id: IdentityDocumentId::make(Uuid::v7()->toRfc4122()),
             type: IdentityDocumentType::Passport,
-            country: new CountryCode('FRA'),
-            number: new IdentityDocumentNumber($number),
+            country: CountryCode::make('FRA'),
+            number: IdentityDocumentNumber::make($number),
             expiresAt: ExpiryDate::make('2099-01-01'),
         );
     }

@@ -48,21 +48,21 @@ final class NaturalPersonTest extends TestCase
     {
         $this->expectException(InvalidValueException::class);
 
-        new FirstName('   ');
+        FirstName::make('   ');
     }
 
     public function testLastNameCannotBeEmpty(): void
     {
         $this->expectException(InvalidValueException::class);
 
-        new LastName('');
+        LastName::make('');
     }
 
     public function testBirthDateMustBeInThePast(): void
     {
         $this->expectException(InvalidValueException::class);
 
-        new BirthDate(new \DateTimeImmutable('tomorrow', new \DateTimeZone('UTC')));
+        BirthDate::fromDateTime(new \DateTimeImmutable('tomorrow', new \DateTimeZone('UTC')));
     }
 
     private function create(): NaturalPerson
@@ -70,9 +70,9 @@ final class NaturalPersonTest extends TestCase
         return NaturalPerson::create(
             id: NaturalPersonId::make('770e8400-e29b-41d4-a716-446655440222'),
             gender: Gender::Male,
-            firstName: new FirstName('Lionel'),
-            lastName: new LastName('Kouame'),
-            birthDate: new BirthDate(new \DateTimeImmutable('1990-05-12', new \DateTimeZone('UTC'))),
+            firstName: FirstName::make('Lionel'),
+            lastName: LastName::make('Kouame'),
+            birthDate: BirthDate::fromDateTime(new \DateTimeImmutable('1990-05-12', new \DateTimeZone('UTC'))),
         );
     }
 }

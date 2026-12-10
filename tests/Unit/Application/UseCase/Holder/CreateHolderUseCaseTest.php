@@ -52,7 +52,7 @@ final class CreateHolderUseCaseTest extends TestCase
         $publisher = $this->createMock(DomainEventPublisher::class);
         $publisher->expects(self::once())->method('publish')
             ->with(self::callback(static fn (HolderCreated $event): bool => self::ID === $event->holderId()->value()
-                && 'jane@example.com' === $event->email()->value));
+                && 'jane@example.com' === $event->email()->value()));
 
         $this->useCase($holders, $publisher)->execute($this->request());
     }
@@ -150,7 +150,7 @@ final class CreateHolderUseCaseTest extends TestCase
     {
         $holders = $this->createMock(HolderRepositoryInterface::class);
         $holders->expects(self::once())->method('findByEmail')
-            ->with(self::callback(static fn (Email $email): bool => 'jane@example.com' === $email->value))
+            ->with(self::callback(static fn (Email $email): bool => 'jane@example.com' === $email->value()))
             ->willReturn(null);
 
         $this->useCase($holders)->execute($this->request());

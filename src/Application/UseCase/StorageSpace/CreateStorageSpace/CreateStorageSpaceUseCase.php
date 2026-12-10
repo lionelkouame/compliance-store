@@ -31,16 +31,16 @@ final readonly class CreateStorageSpaceUseCase
      */
     public function execute(CreateStorageSpaceRequest $request): CreateStorageSpaceResponse
     {
-        $code = new StorageSpaceCode($request->code);
-        $name = new StorageSpaceName($request->name);
-        $description = new StorageSpaceDescription($request->description);
+        $code = StorageSpaceCode::make($request->code);
+        $name = StorageSpaceName::make($request->name);
+        $description = StorageSpaceDescription::make($request->description);
 
         if (null !== $this->storageSpaces->findByCode($code)) {
             throw StorageSpaceCodeAlreadyExistsException::withCode($code);
         }
 
         $storageSpace = StorageSpace::create(
-            id: StorageSpaceId::fromString($this->idGenerator->generate()),
+            id: StorageSpaceId::make($this->idGenerator->generate()),
             code: $code,
             name: $name,
             description: $description,

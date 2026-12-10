@@ -112,7 +112,7 @@ final class DocumentVaultTest extends TestCase
 
     private function envelope(): EncryptionEnvelope
     {
-        return new EncryptionEnvelope(
+        return EncryptionEnvelope::make(
             payload: EncryptedPayload::make('cipher-bytes'),
             wrappedDataKey: WrappedDataKey::make('wrapped-key-bytes'),
         );

@@ -11,8 +11,8 @@ final readonly class Email
     /**
      * @throws InvalidValueException when the email is empty or malformed
      */
-    public function __construct(
-        public string $value,
+    private function __construct(
+        private string $value,
     ) {
         $trimmed = trim($this->value);
 
@@ -34,6 +34,11 @@ final readonly class Email
     public function equals(self $other): bool
     {
         return $this->value === $other->value;
+    }
+
+    public function value(): string
+    {
+        return $this->value;
     }
 
     public function __toString(): string

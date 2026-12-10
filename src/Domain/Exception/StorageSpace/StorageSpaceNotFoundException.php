@@ -16,6 +16,6 @@ final class StorageSpaceNotFoundException extends NotFoundException
 
     public static function withId(StorageSpaceId $id): self
     {
-        return new self(\sprintf('No storage space found with id "%s".', $id->value));
+        return new self(\sprintf('No storage space found with id "%s".', $id->value()));
     }
 }

@@ -14,7 +14,7 @@ final class CountryCodeType extends StringType
 
     public function convertToPHPValue(mixed $value, AbstractPlatform $platform): ?CountryCode
     {
-        return \is_string($value) ? new CountryCode($value) : null;
+        return \is_string($value) ? CountryCode::make($value) : null;
     }
 
     public function convertToDatabaseValue(mixed $value, AbstractPlatform $platform): ?string
@@ -23,6 +23,6 @@ final class CountryCodeType extends StringType
             return null;
         }
 
-        return $value instanceof CountryCode ? $value->value : (\is_string($value) ? $value : null);
+        return $value instanceof CountryCode ? $value->value() : (\is_string($value) ? $value : null);
     }
 }

@@ -21,8 +21,8 @@ final class CreateNaturalPersonUseCaseTest extends TestCase
         $naturalPersons = $this->createMock(NaturalPersonRepositoryInterface::class);
         $naturalPersons->expects(self::once())->method('add')->with(self::callback(
             static fn (NaturalPerson $person): bool => Gender::Female === $person->gender()
-                && 'Ada' === $person->firstName()->value
-                && 'Lovelace' === $person->lastName()->value,
+                && 'Ada' === $person->firstName()->value()
+                && 'Lovelace' === $person->lastName()->value(),
         ));
 
         $response = $this->useCase($naturalPersons)->execute(new CreateNaturalPersonRequest(

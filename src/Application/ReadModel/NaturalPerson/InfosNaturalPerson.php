@@ -27,8 +27,8 @@ final readonly class InfosNaturalPerson
         return new self(
             id: $naturalPerson->id()->value(),
             gender: $naturalPerson->gender()->value,
-            firstName: $naturalPerson->firstName()->value,
-            lastName: $naturalPerson->lastName()->value,
+            firstName: $naturalPerson->firstName()->value(),
+            lastName: $naturalPerson->lastName()->value(),
             birthDate: (string) $naturalPerson->birthDate(),
             createdAt: $naturalPerson->createdAt(),
         );

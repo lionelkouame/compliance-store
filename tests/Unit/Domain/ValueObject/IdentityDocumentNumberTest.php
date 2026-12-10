@@ -13,16 +13,16 @@ final class IdentityDocumentNumberTest extends TestCase
 {
     public function testAcceptsAValidNumber(): void
     {
-        $number = new IdentityDocumentNumber('18AB12345');
+        $number = IdentityDocumentNumber::make('18AB12345');
 
-        self::assertSame('18AB12345', $number->value);
+        self::assertSame('18AB12345', $number->value());
     }
 
     #[DataProvider('invalidNumberProvider')]
     public function testRejectsAnInvalidNumber(string $invalid): void
     {
         $this->expectException(InvalidValueException::class);
-        new IdentityDocumentNumber($invalid);
+        IdentityDocumentNumber::make($invalid);
     }
 
     /**
@@ -38,7 +38,7 @@ final class IdentityDocumentNumberTest extends TestCase
 
     public function testEqualsComparesValue(): void
     {
-        self::assertTrue((new IdentityDocumentNumber('18AB12345'))->equals(new IdentityDocumentNumber('18AB12345')));
-        self::assertFalse((new IdentityDocumentNumber('18AB12345'))->equals(new IdentityDocumentNumber('18AB12346')));
+        self::assertTrue((IdentityDocumentNumber::make('18AB12345'))->equals(IdentityDocumentNumber::make('18AB12345')));
+        self::assertFalse((IdentityDocumentNumber::make('18AB12345'))->equals(IdentityDocumentNumber::make('18AB12346')));
     }
 }

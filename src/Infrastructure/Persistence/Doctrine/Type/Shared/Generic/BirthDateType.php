@@ -33,7 +33,7 @@ final class BirthDateType extends Type
         }
 
         if ($value instanceof \DateTimeImmutable) {
-            return new BirthDate($value);
+            return BirthDate::fromDateTime($value);
         }
 
         if (!\is_string($value)) {
@@ -54,7 +54,7 @@ final class BirthDateType extends Type
             ));
         }
 
-        return new BirthDate($date);
+        return BirthDate::fromDateTime($date);
     }
 
     public function convertToDatabaseValue(mixed $value, AbstractPlatform $platform): ?string
@@ -64,7 +64,7 @@ final class BirthDateType extends Type
         }
 
         if ($value instanceof BirthDate) {
-            return $value->value->format(self::FORMAT);
+            return $value->value()->format(self::FORMAT);
         }
 
         if ($value instanceof \DateTimeInterface) {

@@ -16,8 +16,8 @@ final readonly class CountryCode
     /**
      * @throws InvalidValueException when the code is not three uppercase letters
      */
-    public function __construct(
-        public string $value,
+    private function __construct(
+        private string $value,
     ) {
         if (1 !== preg_match('/^[A-Z]{3}$/', $this->value)) {
             throw new InvalidValueException(\sprintf(
@@ -35,5 +35,18 @@ final readonly class CountryCode
     public function __toString(): string
     {
         return $this->value;
+    }
+
+    public function value(): string
+    {
+        return $this->value;
+    }
+
+    /**
+     * @throws InvalidValueException when the code is not three uppercase letters
+     */
+    public static function make(string $value): self
+    {
+        return new self($value);
     }
 }

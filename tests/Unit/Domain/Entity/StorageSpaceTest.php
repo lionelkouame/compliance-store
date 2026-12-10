@@ -67,10 +67,10 @@ final class StorageSpaceTest extends TestCase
     private function storageSpace(StorageSpaceStatus $status = StorageSpaceStatus::Active): StorageSpace
     {
         $storageSpace = StorageSpace::create(
-            id: StorageSpaceId::fromString('660e8400-e29b-41d4-a716-446655440000'),
-            code: new StorageSpaceCode('EU-WEST-1'),
-            name: new StorageSpaceName('EU West Primary'),
-            description: new StorageSpaceDescription('Primary storage space'),
+            id: StorageSpaceId::make('660e8400-e29b-41d4-a716-446655440000'),
+            code: StorageSpaceCode::make('EU-WEST-1'),
+            name: StorageSpaceName::make('EU West Primary'),
+            description: StorageSpaceDescription::make('Primary storage space'),
         );
 
         return match ($status) {

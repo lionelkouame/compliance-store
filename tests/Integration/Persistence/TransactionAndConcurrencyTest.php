@@ -118,10 +118,10 @@ final class TransactionAndConcurrencyTest extends KernelTestCase
     private function storageSpace(string $code): StorageSpace
     {
         return StorageSpace::create(
-            id: StorageSpaceId::fromString(Uuid::v7()->toRfc4122()),
-            code: new StorageSpaceCode($code),
-            name: new StorageSpaceName('EU West'),
-            description: new StorageSpaceDescription('Primary storage space'),
+            id: StorageSpaceId::make(Uuid::v7()->toRfc4122()),
+            code: StorageSpaceCode::make($code),
+            name: StorageSpaceName::make('EU West'),
+            description: StorageSpaceDescription::make('Primary storage space'),
         );
     }
 }

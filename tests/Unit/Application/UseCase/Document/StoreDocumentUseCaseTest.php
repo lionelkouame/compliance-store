@@ -34,7 +34,7 @@ final class StoreDocumentUseCaseTest extends TestCase
 
     public function testExecuteEncryptsStoresAndPersistsADocumentForItsHolder(): void
     {
-        $envelope = new EncryptionEnvelope(
+        $envelope = EncryptionEnvelope::make(
             payload: EncryptedPayload::make('cipher-bytes'),
             wrappedDataKey: WrappedDataKey::make('wrapped-key-bytes'),
         );

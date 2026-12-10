@@ -24,10 +24,10 @@ final readonly class InfosStorageSpace
     public static function fromEntity(StorageSpace $storageSpace): self
     {
         return new self(
-            id: $storageSpace->id()->value,
-            code: $storageSpace->code()->value,
-            name: $storageSpace->name()->value,
-            description: $storageSpace->description()->value,
+            id: $storageSpace->id()->value(),
+            code: $storageSpace->code()->value(),
+            name: $storageSpace->name()->value(),
+            description: $storageSpace->description()->value(),
             status: $storageSpace->status()->value,
             createdAt: $storageSpace->createdAt(),
         );

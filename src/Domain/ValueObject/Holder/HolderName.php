@@ -11,8 +11,8 @@ final readonly class HolderName
     /**
      * @throws InvalidValueException when the name is empty or too long
      */
-    public function __construct(
-        public string $value,
+    private function __construct(
+        private string $value,
     ) {
         $trimmed = trim($this->value);
 
@@ -25,6 +25,19 @@ final readonly class HolderName
         }
     }
 
+    /**
+     * @throws InvalidValueException when the name is empty or too long
+     */
+    public static function make(string $value): self
+    {
+        return new self($value);
+    }
+
+    public function value(): string
+    {
+        return $this->value;
+    }
+
     public function equals(self $other): bool
     {
         return $this->value === $other->value;
@@ -33,16 +46,5 @@ final readonly class HolderName
     public function __toString(): string
     {
         return $this->value;
-    }
-    /**
-     * @throws InvalidValueException when the name is empty or too long
-     */
-    public static function make(string $value): self
-    {
-        if (trim($value) === '') {
-            throw new InvalidValueException('A holder name cannot be empty.');
-        }
-
-        return new self($value);
     }
 }

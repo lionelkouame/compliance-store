@@ -5,7 +5,6 @@ declare(strict_types=1);
 namespace App\Domain\ValueObject\Document;
 
 use App\Domain\Exception\InvalidValueException;
-use App\Domain\Port\Service\IdValidatorInterface;
 
 /**
  * Per-document Data Key, encrypted under the Master Key (envelope

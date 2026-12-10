@@ -14,25 +14,17 @@ use App\Domain\Exception\InvalidValueException;
  */
 final readonly class BirthDate
 {
-    public \DateTimeImmutable $value;
-
     /**
      * @throws InvalidValueException when the date is not in the past
      */
-    public function __construct(\DateTimeImmutable $value)
-    {
+    private function __construct(
+        private \DateTimeImmutable $value,
+    ) {
         $today = new \DateTimeImmutable('today', new \DateTimeZone('UTC'));
 
-        if ($value->format('Y-m-d') >= $today->format('Y-m-d')) {
+        if ($this->value->format('Y-m-d') >= $today->format('Y-m-d')) {
             throw new InvalidValueException('A birth date must be in the past.');
         }
-
-        $this->value = $value;
-    }
-
-    public function equals(self $other): bool
-    {
-        return $this->value->format('Y-m-d') === $other->value->format('Y-m-d');
     }
 
     /**
@@ -49,6 +41,27 @@ final readonly class BirthDate
         }
 
         return new self($date);
+    }
+
+    /**
+     * Construit une date de naissance à partir d'une date déjà typée
+     * (relecture depuis la persistance, anonymisation...).
+     *
+     * @throws InvalidValueException when the date is not in the past
+     */
+    public static function fromDateTime(\DateTimeImmutable $value): self
+    {
+        return new self($value);
+    }
+
+    public function value(): \DateTimeImmutable
+    {
+        return $this->value;
+    }
+
+    public function equals(self $other): bool
+    {
+        return $this->value->format('Y-m-d') === $other->value->format('Y-m-d');
     }
 
     public function __toString(): string
