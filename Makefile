@@ -76,12 +76,15 @@ test: deptrac phpstan test-db
 	@$(eval c ?=)
 	@$(DOCKER_COMP) exec -e APP_ENV=test php bin/phpunit $(c)
 
-# Aligne la base et le cache de test sur le code courant, comme le fait la CI avant PHPUnit.
+# Recrée la base de test à partir des migrations, comme le fait la CI avant PHPUnit.
 # Sans ça, un schéma laissé par une branche précédente fait échouer des tests sans rapport
-# avec le code en cours — le gate devient un oracle peu fiable.
-test-db: ## Resynchronise la base et le cache de l'environnement de test
-	@$(PHP_CONT) bin/console -e test doctrine:database:create --if-not-exists --quiet
-	@$(PHP_CONT) bin/console -e test doctrine:schema:update --force --quiet
+# avec le code en cours — le gate devient un oracle peu fiable. Passer par les migrations
+# (et non schema:update) puis schema:validate garantit qu'elles restent alignées sur le mapping.
+test-db: ## Recrée la base de test depuis les migrations et vérifie qu'elle colle au mapping
+	@$(PHP_CONT) bin/console -e test doctrine:database:drop --force --if-exists --quiet
+	@$(PHP_CONT) bin/console -e test doctrine:database:create --quiet
+	@$(PHP_CONT) bin/console -e test doctrine:migrations:migrate --no-interaction --quiet
+	@$(PHP_CONT) bin/console -e test doctrine:schema:validate --quiet
 	@$(PHP_CONT) bin/console -e test cache:clear --quiet
 
 ## —— Qualité 🧪 ————————————————————————————————————————————————————————————————
