@@ -47,8 +47,9 @@ jobs:
         run: curl -vI --insecure --fail-with-body https://localhost/.well-known/mercure?topic=test
       - name: Create test database
         run: docker compose exec -T php bin/console -e test doctrine:database:create --if-not-exists
-      - name: Update test database schema
-        run: docker compose exec -T php bin/console -e test doctrine:schema:update --force
+      # Les migrations construisent la base : le validateur de schéma, plus bas, vérifie qu'elles collent au mapping.
+      - name: Run migrations on test database
+        run: docker compose exec -T php bin/console -e test doctrine:migrations:migrate --no-interaction
       - name: Run PHPUnit
         run: docker compose exec -T php bin/phpunit
       - name: Doctrine Schema Validator
