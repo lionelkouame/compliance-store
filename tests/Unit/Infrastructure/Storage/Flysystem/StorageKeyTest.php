@@ -24,4 +24,13 @@ final class StorageKeyTest extends TestCase
         $this->expectException(\InvalidArgumentException::class);
         new StorageKey('  ');
     }
+
+    public function testEqualityIsByValue(): void
+    {
+        $key = StorageKey::forDocument(DocumentId::make('550e8400-e29b-41d4-a716-446655440000'));
+
+        self::assertTrue($key->equals(new StorageKey('documents/550e8400-e29b-41d4-a716-446655440000')));
+        self::assertFalse($key->equals(new StorageKey('documents/other')));
+        self::assertSame('documents/550e8400-e29b-41d4-a716-446655440000', (string) $key);
+    }
 }

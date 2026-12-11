@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Tests\Unit\Infrastructure\Encryption\Sodium;
 
+use App\Domain\ValueObject\Shared\Generic\EncryptedPayload;
 use App\Infrastructure\Encryption\Sodium\SodiumCipher;
 use PHPUnit\Framework\TestCase;
 
@@ -36,5 +37,21 @@ final class SodiumCipherTest extends TestCase
     {
         $this->expectException(\InvalidArgumentException::class);
         new SodiumCipher('too-short');
+    }
+
+    public function testDecryptFailsWhenTheStoredContentWasTamperedWith(): void
+    {
+        $gateway = new SodiumCipher(random_bytes(\SODIUM_CRYPTO_SECRETBOX_KEYBYTES));
+        $envelope = $gateway->encrypt('secret');
+
+        // Un seul octet modifié après le nonce : le MAC Poly1305 doit le détecter.
+        $bytes = $envelope->payload()->value();
+        $position = \SODIUM_CRYPTO_SECRETBOX_NONCEBYTES + 1;
+        $bytes[$position] = \chr(\ord($bytes[$position]) ^ 0x01);
+
+        $this->expectException(\RuntimeException::class);
+        $this->expectExceptionMessage('Unable to decrypt the document');
+
+        $gateway->decrypt(EncryptedPayload::make($bytes), $envelope->wrappedDataKey());
     }
 }
