@@ -85,6 +85,32 @@ final class UniqueConstraintTranslationTest extends KernelTestCase
         $repository->add($this->holder('jane.doe@example.com'));
     }
 
+    public function testASecondHolderForTheSameNaturalPersonIsReportedAsAlreadyExisting(): void
+    {
+        $repository = self::getContainer()->get(HolderRepositoryInterface::class);
+        $naturalPersonId = Uuid::v7()->toRfc4122();
+        $repository->add($this->holder('jane.doe@example.com', $naturalPersonId));
+
+        $this->expectException(HolderAlreadyExistsException::class);
+        $this->expectExceptionMessage('natural person');
+
+        $repository->add($this->holder('another.address@example.com', $naturalPersonId));
+    }
+
+    public function testAnIdentityDocumentIsReadBackById(): void
+    {
+        $repository = self::getContainer()->get(IdentityDocumentRepositoryInterface::class);
+        $document = $this->identityDocument('CD789012');
+        $repository->add($document);
+        self::getContainer()->get(EntityManagerInterface::class)->clear();
+
+        $found = $repository->get($document->id());
+
+        self::assertNotNull($found);
+        self::assertSame('CD789012', $found->number()->value());
+        self::assertNull($repository->get(IdentityDocumentId::make(Uuid::v7()->toRfc4122())));
+    }
+
     private function storageSpace(string $code): StorageSpace
     {
         return StorageSpace::create(
@@ -106,11 +132,11 @@ final class UniqueConstraintTranslationTest extends KernelTestCase
         );
     }
 
-    private function holder(string $email): Holder
+    private function holder(string $email, ?string $naturalPersonId = null): Holder
     {
         return Holder::create(
             HolderId::make(Uuid::v7()->toRfc4122()),
-            NaturalPersonId::make(Uuid::v7()->toRfc4122()),
+            NaturalPersonId::make($naturalPersonId ?? Uuid::v7()->toRfc4122()),
             HolderName::make('Jane Doe'),
             BirthDate::make('1990-01-01'),
             Email::make($email),
