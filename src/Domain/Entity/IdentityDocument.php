@@ -39,7 +39,7 @@ final readonly class IdentityDocument
         $now = new \DateTimeImmutable('now', new \DateTimeZone('UTC'));
 
         if ($expiresAt->isExpiredOn($now)) {
-            throw new IdentityDocumentExpiredException($expiresAt->value);
+            throw new IdentityDocumentExpiredException($expiresAt->value());
         }
 
         return new self(

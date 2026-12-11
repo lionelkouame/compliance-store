@@ -29,11 +29,11 @@ final readonly class GetInformationNaturalPersonProvider implements ProviderInte
         ))->readModel;
 
         return new GetNaturalPersonOutput(
-            identifier: $readModel->id->value(),
-            gender: $readModel->gender->value,
-            firstName: $readModel->firstName->value,
-            lastName: $readModel->lastName->value,
-            birthDate: (string) $readModel->birthDate,
+            identifier: $readModel->id,
+            gender: $readModel->gender,
+            firstName: $readModel->firstName,
+            lastName: $readModel->lastName,
+            birthDate: $readModel->birthDate,
             createdAt: $readModel->createdAt->format(\DateTimeInterface::ATOM),
         );
     }

@@ -4,6 +4,9 @@ declare(strict_types=1);
 
 namespace App\Tests\Unit\Application\UseCase\Document;
 
+use App\Application\Port\Gateway\CipherGatewayInterface;
+use App\Application\Port\Gateway\StorageGatewayInterface;
+use App\Application\Port\Service\GeneratorInterface;
 use App\Application\Service\Document\DocumentVault;
 use App\Application\UseCase\Document\StoreDocument\StoreDocumentRequest;
 use App\Application\UseCase\Document\StoreDocument\StoreDocumentUseCase;
@@ -11,11 +14,8 @@ use App\Domain\Entity\Document;
 use App\Domain\Entity\Holder;
 use App\Domain\Exception\Document\UnknownDocumentHolderException;
 use App\Domain\Exception\InvalidDataException;
-use App\Domain\Port\Gateway\CipherGatewayInterface;
-use App\Domain\Port\Gateway\StorageGatewayInterface;
 use App\Domain\Port\Repository\DocumentRepositoryInterface;
 use App\Domain\Port\Repository\HolderRepositoryInterface;
-use App\Domain\Port\Service\GeneratorInterface;
 use App\Domain\Port\Service\IdValidatorInterface;
 use App\Domain\ValueObject\Document\Email;
 use App\Domain\ValueObject\Document\WrappedDataKey;
@@ -24,6 +24,7 @@ use App\Domain\ValueObject\Shared\Generic\BirthDate;
 use App\Domain\ValueObject\Shared\Generic\EncryptedPayload;
 use App\Domain\ValueObject\Shared\Generic\EncryptionEnvelope;
 use App\Domain\ValueObject\Shared\Identifier\HolderId;
+use App\Domain\ValueObject\Shared\Identifier\NaturalPersonId;
 use PHPUnit\Framework\TestCase;
 
 final class StoreDocumentUseCaseTest extends TestCase
@@ -33,7 +34,7 @@ final class StoreDocumentUseCaseTest extends TestCase
 
     public function testExecuteEncryptsStoresAndPersistsADocumentForItsHolder(): void
     {
-        $envelope = new EncryptionEnvelope(
+        $envelope = EncryptionEnvelope::make(
             payload: EncryptedPayload::make('cipher-bytes'),
             wrappedDataKey: WrappedDataKey::make('wrapped-key-bytes'),
         );
@@ -60,9 +61,9 @@ final class StoreDocumentUseCaseTest extends TestCase
         $response = $this->useCase($cipher, $storage, $documents, $holders, validId: true)
             ->execute(new StoreDocumentRequest(holderId: self::HOLDER_ID, content: 'plaintext content'));
 
-        self::assertSame(self::DOCUMENT_ID, $response->readModel->id->value());
-        self::assertSame(self::HOLDER_ID, $response->readModel->holderId->value());
-        self::assertSame(hash('sha256', 'plaintext content'), $response->readModel->fileHash->value());
+        self::assertSame(self::DOCUMENT_ID, $response->readModel->id);
+        self::assertSame(self::HOLDER_ID, $response->readModel->holderId);
+        self::assertSame(hash('sha256', 'plaintext content'), $response->readModel->fileHash);
     }
 
     public function testExecuteRejectsAnUnknownHolderBeforeEncryptingOrStoringAnything(): void
@@ -140,6 +141,7 @@ final class StoreDocumentUseCaseTest extends TestCase
     {
         return Holder::create(
             HolderId::make(self::HOLDER_ID),
+            NaturalPersonId::make('0192f0c1-0000-7000-8000-0000000000aa'),
             HolderName::make('Jane Doe'),
             BirthDate::make('1990-01-01'),
             Email::make('jane@example.com'),

@@ -29,7 +29,7 @@ final class ExpiryDateType extends Type
         }
 
         if ($value instanceof \DateTimeImmutable) {
-            return new ExpiryDate($value);
+            return ExpiryDate::fromDateTime($value);
         }
 
         if (!\is_string($value)) {
@@ -50,7 +50,7 @@ final class ExpiryDateType extends Type
             ));
         }
 
-        return new ExpiryDate($date);
+        return ExpiryDate::fromDateTime($date);
     }
 
     public function convertToDatabaseValue(mixed $value, AbstractPlatform $platform): ?string

@@ -14,8 +14,8 @@ final readonly class StorageSpaceCode
     /**
      * @throws InvalidValueException when the code does not match the allowed format
      */
-    public function __construct(
-        public string $value,
+    private function __construct(
+        private string $value,
     ) {
         if (1 !== preg_match('/^[A-Z0-9](?:[A-Z0-9_-]{0,62}[A-Z0-9])?$/', $this->value)) {
             throw new InvalidValueException(\sprintf(
@@ -23,6 +23,19 @@ final readonly class StorageSpaceCode
                 $this->value,
             ));
         }
+    }
+
+    /**
+     * @throws InvalidValueException when the code does not match the allowed format
+     */
+    public static function make(string $value): self
+    {
+        return new self($value);
+    }
+
+    public function value(): string
+    {
+        return $this->value;
     }
 
     public function equals(self $other): bool

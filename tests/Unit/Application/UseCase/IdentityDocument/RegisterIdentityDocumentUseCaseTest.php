@@ -4,13 +4,13 @@ declare(strict_types=1);
 
 namespace App\Tests\Unit\Application\UseCase\IdentityDocument;
 
+use App\Application\Port\Service\GeneratorInterface;
 use App\Application\UseCase\IdentityDocument\RegisterIdentityDocument\RegisterIdentityDocumentRequest;
 use App\Application\UseCase\IdentityDocument\RegisterIdentityDocument\RegisterIdentityDocumentUseCase;
 use App\Domain\Entity\IdentityDocument;
 use App\Domain\Exception\IdentityDocument\IdentityDocumentAlreadyExistsException;
 use App\Domain\Exception\InvalidValueException;
 use App\Domain\Port\Repository\IdentityDocumentRepositoryInterface;
-use App\Domain\Port\Service\IdentityDocumentIdGeneratorInterface;
 use App\Domain\ValueObject\Document\IdentityDocumentType;
 use App\Domain\ValueObject\IdentityDocument\ExpiryDate;
 use App\Domain\ValueObject\IdentityDocument\IdentityDocumentNumber;
@@ -31,11 +31,11 @@ final class RegisterIdentityDocumentUseCaseTest extends TestCase
 
         $readModel = $this->useCase($identityDocuments)->execute($this->request())->readModel;
 
-        self::assertSame(self::ID, $readModel->id->value());
-        self::assertSame(IdentityDocumentType::Passport, $readModel->type);
-        self::assertSame('FRA', $readModel->country->value);
-        self::assertSame('18AB12345', $readModel->number->value);
-        self::assertSame('2035-01-31', (string) $readModel->expiresAt);
+        self::assertSame(self::ID, $readModel->id);
+        self::assertSame(IdentityDocumentType::Passport->value, $readModel->type);
+        self::assertSame('FRA', $readModel->country);
+        self::assertSame('18AB12345', $readModel->number);
+        self::assertSame('2035-01-31', $readModel->expiresAt);
     }
 
     public function testExecuteRejectsADuplicateDocument(): void
@@ -43,8 +43,8 @@ final class RegisterIdentityDocumentUseCaseTest extends TestCase
         $existing = IdentityDocument::create(
             id: IdentityDocumentId::make(self::ID),
             type: IdentityDocumentType::Passport,
-            country: new CountryCode('FRA'),
-            number: new IdentityDocumentNumber('18AB12345'),
+            country: CountryCode::make('FRA'),
+            number: IdentityDocumentNumber::make('18AB12345'),
             expiresAt: ExpiryDate::make('2035-01-31'),
         );
 
@@ -80,8 +80,8 @@ final class RegisterIdentityDocumentUseCaseTest extends TestCase
 
     private function useCase(IdentityDocumentRepositoryInterface $identityDocuments): RegisterIdentityDocumentUseCase
     {
-        $idGenerator = $this->createStub(IdentityDocumentIdGeneratorInterface::class);
-        $idGenerator->method('generate')->willReturn(IdentityDocumentId::make(self::ID));
+        $idGenerator = $this->createStub(GeneratorInterface::class);
+        $idGenerator->method('generate')->willReturn(self::ID);
 
         return new RegisterIdentityDocumentUseCase(
             identityDocuments: $identityDocuments,

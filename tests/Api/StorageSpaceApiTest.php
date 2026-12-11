@@ -26,7 +26,7 @@ final class StorageSpaceApiTest extends ApiTestCase
 
         $response = $client->request('POST', '/api/v1/storage-spaces', [
             'headers' => ['Content-Type' => 'application/json'],
-            'json' => ['code' => 'EU-WEST-1', 'name' => 'EU West Primary'],
+            'json' => ['code' => 'EU-WEST-1', 'name' => 'EU West Primary', 'description' => 'Primary storage space'],
         ]);
 
         self::assertResponseStatusCodeSame(201);
@@ -34,6 +34,7 @@ final class StorageSpaceApiTest extends ApiTestCase
         $data = $response->toArray();
         self::assertSame('EU-WEST-1', $data['code']);
         self::assertSame('EU West Primary', $data['name']);
+        self::assertSame('Primary storage space', $data['description']);
         self::assertSame('active', $data['status']);
         self::assertNotEmpty($data['id']);
     }
@@ -56,13 +57,13 @@ final class StorageSpaceApiTest extends ApiTestCase
 
         $client->request('POST', '/api/v1/storage-spaces', [
             'headers' => ['Content-Type' => 'application/json'],
-            'json' => ['code' => 'EU-WEST-1', 'name' => 'EU West Primary'],
+            'json' => ['code' => 'EU-WEST-1', 'name' => 'EU West Primary', 'description' => 'Primary storage space'],
         ]);
         self::assertResponseStatusCodeSame(201);
 
         $client->request('POST', '/api/v1/storage-spaces', [
             'headers' => ['Content-Type' => 'application/json'],
-            'json' => ['code' => 'EU-WEST-1', 'name' => 'Another name'],
+            'json' => ['code' => 'EU-WEST-1', 'name' => 'Another name', 'description' => 'Primary storage space'],
         ]);
 
         self::assertResponseStatusCodeSame(409);
@@ -74,7 +75,7 @@ final class StorageSpaceApiTest extends ApiTestCase
 
         $created = $client->request('POST', '/api/v1/storage-spaces', [
             'headers' => ['Content-Type' => 'application/json'],
-            'json' => ['code' => 'EU-WEST-1', 'name' => 'EU West Primary'],
+            'json' => ['code' => 'EU-WEST-1', 'name' => 'EU West Primary', 'description' => 'Primary storage space'],
         ])->toArray();
 
         $client->request('GET', '/api/v1/storage-spaces/'.$created['id']);
@@ -99,7 +100,7 @@ final class StorageSpaceApiTest extends ApiTestCase
 
         $created = $client->request('POST', '/api/v1/storage-spaces', [
             'headers' => ['Content-Type' => 'application/json'],
-            'json' => ['code' => 'EU-WEST-1', 'name' => 'EU West Primary'],
+            'json' => ['code' => 'EU-WEST-1', 'name' => 'EU West Primary', 'description' => 'Primary storage space'],
         ])->toArray();
 
         $response = $client->request('PATCH', '/api/v1/storage-spaces/'.$created['id'], [
@@ -117,7 +118,7 @@ final class StorageSpaceApiTest extends ApiTestCase
 
         $created = $client->request('POST', '/api/v1/storage-spaces', [
             'headers' => ['Content-Type' => 'application/json'],
-            'json' => ['code' => 'EU-WEST-1', 'name' => 'EU West Primary'],
+            'json' => ['code' => 'EU-WEST-1', 'name' => 'EU West Primary', 'description' => 'Primary storage space'],
         ])->toArray();
 
         $client->request('PATCH', '/api/v1/storage-spaces/'.$created['id'], [
@@ -134,7 +135,7 @@ final class StorageSpaceApiTest extends ApiTestCase
 
         $created = $client->request('POST', '/api/v1/storage-spaces', [
             'headers' => ['Content-Type' => 'application/json'],
-            'json' => ['code' => 'EU-WEST-1', 'name' => 'EU West Primary'],
+            'json' => ['code' => 'EU-WEST-1', 'name' => 'EU West Primary', 'description' => 'Primary storage space'],
         ])->toArray();
 
         foreach (['archived' => 200, 'active' => 422] as $status => $expectedCode) {
@@ -165,7 +166,7 @@ final class StorageSpaceApiTest extends ApiTestCase
 
         $created = $client->request('POST', '/api/v1/storage-spaces', [
             'headers' => ['Content-Type' => 'application/json'],
-            'json' => ['code' => 'EU-WEST-1', 'name' => 'EU West Primary'],
+            'json' => ['code' => 'EU-WEST-1', 'name' => 'EU West Primary', 'description' => 'Primary storage space'],
         ])->toArray();
 
         $client->request('PATCH', '/api/v1/storage-spaces/'.$created['id'], [
@@ -180,7 +181,7 @@ final class StorageSpaceApiTest extends ApiTestCase
     {
         static::createClient()->request('POST', '/api/v1/storage-spaces', [
             'headers' => ['Content-Type' => 'application/json'],
-            'json' => ['code' => 'eu west', 'name' => 'EU West Primary'],
+            'json' => ['code' => 'eu west', 'name' => 'EU West Primary', 'description' => 'Primary storage space'],
         ]);
 
         self::assertResponseStatusCodeSame(422);

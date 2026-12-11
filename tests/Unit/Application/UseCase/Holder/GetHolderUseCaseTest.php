@@ -15,6 +15,7 @@ use App\Domain\ValueObject\Holder\HolderName;
 use App\Domain\ValueObject\Holder\HolderStatus;
 use App\Domain\ValueObject\Shared\Generic\BirthDate;
 use App\Domain\ValueObject\Shared\Identifier\HolderId;
+use App\Domain\ValueObject\Shared\Identifier\NaturalPersonId;
 use PHPUnit\Framework\TestCase;
 
 final class GetHolderUseCaseTest extends TestCase
@@ -26,6 +27,7 @@ final class GetHolderUseCaseTest extends TestCase
         $holders = $this->createStub(HolderRepositoryInterface::class);
         $holders->method('findById')->willReturn(Holder::create(
             HolderId::make(self::ID),
+            NaturalPersonId::make('0192f0c1-0000-7000-8000-0000000000aa'),
             HolderName::make('Jane Doe'),
             BirthDate::make('1990-01-01'),
             Email::make('jane@example.com'),
@@ -35,10 +37,10 @@ final class GetHolderUseCaseTest extends TestCase
             ->execute(new GetHolderRequest(self::ID))
             ->readModel;
 
-        self::assertSame(self::ID, $readModel->id->value());
-        self::assertSame('Jane Doe', $readModel->name->value);
-        self::assertSame('jane@example.com', $readModel->email->value);
-        self::assertSame(HolderStatus::Active, $readModel->status);
+        self::assertSame(self::ID, $readModel->id);
+        self::assertSame('Jane Doe', $readModel->name);
+        self::assertSame('jane@example.com', $readModel->email);
+        self::assertSame(HolderStatus::Active->value, $readModel->status);
     }
 
     public function testExecuteThrowsWhenNoHolderMatchesTheId(): void

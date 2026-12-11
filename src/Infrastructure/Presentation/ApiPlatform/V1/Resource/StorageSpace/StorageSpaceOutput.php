@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace App\Infrastructure\Presentation\ApiPlatform\V1\Resource\StorageSpace;
 
-use App\Domain\ReadModel\StorageSpace\InfosStorageSpace;
+use App\Application\ReadModel\StorageSpace\InfosStorageSpace;
 
 /**
  * Shared by every StorageSpace operation: they all expose the same representation.
@@ -15,6 +15,7 @@ final readonly class StorageSpaceOutput
         public string $id,
         public string $code,
         public string $name,
+        public string $description,
         public string $status,
         public string $createdAt,
     ) {}
@@ -22,10 +23,11 @@ final readonly class StorageSpaceOutput
     public static function fromReadModel(InfosStorageSpace $readModel): self
     {
         return new self(
-            id: $readModel->id->value,
-            code: $readModel->code->value,
-            name: $readModel->name->value,
-            status: $readModel->status->value,
+            id: $readModel->id,
+            code: $readModel->code,
+            name: $readModel->name,
+            description: $readModel->description,
+            status: $readModel->status,
             createdAt: $readModel->createdAt->format(\DateTimeInterface::ATOM),
         );
     }

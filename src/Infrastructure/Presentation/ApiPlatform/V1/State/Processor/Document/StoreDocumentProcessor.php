@@ -40,9 +40,9 @@ final readonly class StoreDocumentProcessor implements ProcessorInterface
         $readModel = $useCaseResponse->readModel;
 
         return new StoreDocumentOutput(
-            id: $readModel->id->value(),
-            holderId: $readModel->holderId->value(),
-            fileHash: $readModel->fileHash->value(),
+            id: $readModel->id,
+            holderId: $readModel->holderId,
+            fileHash: $readModel->fileHash,
             createdAt: $readModel->createdAt->format(\DateTimeInterface::ATOM),
         );
     }

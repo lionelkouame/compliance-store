@@ -6,9 +6,9 @@ namespace App\Tests\Api;
 
 use ApiPlatform\Symfony\Bundle\Test\ApiTestCase;
 use ApiPlatform\Symfony\Bundle\Test\Client;
+use App\Application\Port\Gateway\StorageGatewayInterface;
 use App\Domain\Entity\Document;
 use App\Domain\Entity\Holder;
-use App\Domain\Port\Gateway\StorageGatewayInterface;
 use App\Domain\ValueObject\Shared\Identifier\DocumentId;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Component\HttpFoundation\File\UploadedFile;
@@ -19,6 +19,8 @@ use Symfony\Component\HttpFoundation\File\UploadedFile;
  */
 final class HolderErasureApiTest extends ApiTestCase
 {
+    use SeedsNaturalPerson;
+
     protected static ?bool $alwaysBootKernel = true;
 
     private const string FIXTURE_PATH = __DIR__.'/../http/passport.png';
@@ -30,6 +32,8 @@ final class HolderErasureApiTest extends ApiTestCase
         $entityManager = self::getContainer()->get(EntityManagerInterface::class);
         $entityManager->createQuery('DELETE FROM '.Document::class)->execute();
         $entityManager->createQuery('DELETE FROM '.Holder::class)->execute();
+
+        $this->seedNaturalPerson();
     }
 
     public function testTheFullErasureRemovesEveryPersonalDataAndTheDocuments(): void
@@ -113,7 +117,7 @@ final class HolderErasureApiTest extends ApiTestCase
     {
         $data = $client->request('POST', '/api/v1/holders', [
             'headers' => ['Content-Type' => 'application/json'],
-            'json' => ['holderName' => 'Jane Doe', 'birthDate' => '1990-07-14', 'email' => 'jane.erasure@example.com'],
+            'json' => ['holderName' => 'Jane Doe', 'naturalPersonId' => self::NATURAL_PERSON_ID, 'birthDate' => '1990-07-14', 'email' => 'jane.erasure@example.com'],
         ])->toArray();
 
         return $data['identifier'];

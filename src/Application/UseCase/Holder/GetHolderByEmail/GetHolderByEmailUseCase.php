@@ -4,18 +4,13 @@ declare(strict_types=1);
 
 namespace App\Application\UseCase\Holder\GetHolderByEmail;
 
-use App\Application\UseCase\UseCaseInterface;
-use App\Application\UseCase\UseCaseRequestInterface;
 use App\Domain\Exception\Holder\HolderNotFoundException;
 use App\Domain\Exception\InvalidValueException;
 use App\Domain\Port\Repository\HolderRepositoryInterface;
-use App\Domain\ReadModel\Holder\InfosHolder;
+use App\Application\ReadModel\Holder\InfosHolder;
 use App\Domain\ValueObject\Document\Email;
 
-/**
- * @implements UseCaseInterface<GetHolderByEmailRequest, GetHolderByEmailResponse>
- */
-final readonly class GetHolderByEmailUseCase implements UseCaseInterface
+final readonly class GetHolderByEmailUseCase
 {
     public function __construct(
         private HolderRepositoryInterface $holderRepository,
@@ -24,10 +19,10 @@ final readonly class GetHolderByEmailUseCase implements UseCaseInterface
     /**
      * @throws HolderNotFoundException when the email is malformed or matches no holder
      */
-    public function execute(UseCaseRequestInterface $storeDocumentRequest): GetHolderByEmailResponse
+    public function execute(GetHolderByEmailRequest $request): GetHolderByEmailResponse
     {
         try {
-            $email = Email::make($storeDocumentRequest->email);
+            $email = Email::make($request->email);
         } catch (InvalidValueException) {
             // A malformed email cannot match any holder: it is "not found" (ADR 0013).
             throw new HolderNotFoundException();

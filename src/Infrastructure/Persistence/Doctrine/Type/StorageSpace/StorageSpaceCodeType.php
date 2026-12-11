@@ -14,7 +14,7 @@ final class StorageSpaceCodeType extends StringType
 
     public function convertToPHPValue(mixed $value, AbstractPlatform $platform): ?StorageSpaceCode
     {
-        return \is_string($value) ? new StorageSpaceCode($value) : null;
+        return \is_string($value) ? StorageSpaceCode::make($value) : null;
     }
 
     public function convertToDatabaseValue(mixed $value, AbstractPlatform $platform): ?string
@@ -23,6 +23,6 @@ final class StorageSpaceCodeType extends StringType
             return null;
         }
 
-        return $value instanceof StorageSpaceCode ? $value->value : (\is_string($value) ? $value : null);
+        return $value instanceof StorageSpaceCode ? $value->value() : (\is_string($value) ? $value : null);
     }
 }

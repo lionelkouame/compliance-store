@@ -5,15 +5,14 @@ declare(strict_types=1);
 namespace App\Domain\ValueObject\StorageSpace;
 
 use App\Domain\Exception\InvalidValueException;
-use App\Domain\ValueObject\TextValueObjectTrait;
 
 final readonly class StorageSpaceDescription
 {
     /**
      * @throws InvalidValueException when the description is empty or too long
      */
-    public function __construct(
-        public string $value,
+    private function __construct(
+        private string $value,
     ) {
         $trimmed = trim($this->value);
 
@@ -24,6 +23,19 @@ final readonly class StorageSpaceDescription
         if (mb_strlen($trimmed) > 255) {
             throw new InvalidValueException('A storage space description cannot exceed 255 characters.');
         }
+    }
+
+    /**
+     * @throws InvalidValueException when the description is empty or too long
+     */
+    public static function make(string $value): self
+    {
+        return new self($value);
+    }
+
+    public function value(): string
+    {
+        return $this->value;
     }
 
     public function equals(self $other): bool

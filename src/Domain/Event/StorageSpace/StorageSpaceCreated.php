@@ -29,9 +29,9 @@ final readonly class StorageSpaceCreated implements DomainEvent
     public static function fromStorageSpace(StorageSpace $storageSpace): self
     {
         return new self(
-            $storageSpace->id,
-            $storageSpace->code,
-            $storageSpace->createdAt,
+            $storageSpace->id(),
+            $storageSpace->code(),
+            $storageSpace->createdAt(),
         );
     }
 

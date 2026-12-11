@@ -18,21 +18,21 @@ final class IdentityDocumentTest extends TestCase
     public function testCreateExposesItsAttributes(): void
     {
         $id = IdentityDocumentId::make('0192f0c1-0000-7000-8000-000000000001');
-        $expiresAt = new ExpiryDate(new \DateTimeImmutable('+5 years', new \DateTimeZone('UTC')));
+        $expiresAt = ExpiryDate::fromDateTime(new \DateTimeImmutable('+5 years', new \DateTimeZone('UTC')));
 
         $document = $this->create($id, $expiresAt);
 
         self::assertTrue($document->id()->equals($id));
         self::assertSame(IdentityDocumentType::Passport, $document->type());
-        self::assertSame('FRA', $document->country()->value);
-        self::assertSame('18AB12345', $document->number()->value);
+        self::assertSame('FRA', $document->country()->value());
+        self::assertSame('18AB12345', $document->number()->value());
         self::assertSame($expiresAt, $document->expiresAt());
         self::assertSame('UTC', $document->createdAt()->getTimezone()->getName());
     }
 
     public function testADocumentExpiringTodayIsStillValid(): void
     {
-        $today = new ExpiryDate(new \DateTimeImmutable('today', new \DateTimeZone('UTC')));
+        $today = ExpiryDate::fromDateTime(new \DateTimeImmutable('today', new \DateTimeZone('UTC')));
 
         self::assertSame($today, $this->create(expiresAt: $today)->expiresAt());
     }
@@ -41,7 +41,7 @@ final class IdentityDocumentTest extends TestCase
     {
         $this->expectException(IdentityDocumentExpiredException::class);
 
-        $this->create(expiresAt: new ExpiryDate(new \DateTimeImmutable('yesterday', new \DateTimeZone('UTC'))));
+        $this->create(expiresAt: ExpiryDate::fromDateTime(new \DateTimeImmutable('yesterday', new \DateTimeZone('UTC'))));
     }
 
     private function create(?IdentityDocumentId $id = null, ?ExpiryDate $expiresAt = null): IdentityDocument
@@ -49,9 +49,9 @@ final class IdentityDocumentTest extends TestCase
         return IdentityDocument::create(
             id: $id ?? IdentityDocumentId::make('0192f0c1-0000-7000-8000-000000000001'),
             type: IdentityDocumentType::Passport,
-            country: new CountryCode('FRA'),
-            number: new IdentityDocumentNumber('18AB12345'),
-            expiresAt: $expiresAt ?? new ExpiryDate(new \DateTimeImmutable('+5 years', new \DateTimeZone('UTC'))),
+            country: CountryCode::make('FRA'),
+            number: IdentityDocumentNumber::make('18AB12345'),
+            expiresAt: $expiresAt ?? ExpiryDate::fromDateTime(new \DateTimeImmutable('+5 years', new \DateTimeZone('UTC'))),
         );
     }
 }

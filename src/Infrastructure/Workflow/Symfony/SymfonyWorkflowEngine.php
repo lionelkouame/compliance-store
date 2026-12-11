@@ -4,8 +4,8 @@ declare(strict_types=1);
 
 namespace App\Infrastructure\Workflow\Symfony;
 
+use App\Application\Port\Workflow\WorkflowEngineInterface;
 use App\Domain\Exception\Workflow\TransitionNotAllowedException;
-use App\Domain\Port\Workflow\WorkflowEngineInterface;
 use Psr\Container\ContainerInterface;
 use Symfony\Component\DependencyInjection\Attribute\AutowireLocator;
 use Symfony\Component\Workflow\Exception\NotEnabledTransitionException;
@@ -13,7 +13,7 @@ use Symfony\Component\Workflow\Transition;
 use Symfony\Component\Workflow\WorkflowInterface;
 
 /**
- * Adapter wiring the domain {@see WorkflowEngineInterface} port onto
+ * Adapter wiring the application {@see WorkflowEngineInterface} port onto
  * symfony/workflow.
  *
  * Workflows are declared in config/packages/workflow.yaml and resolved by

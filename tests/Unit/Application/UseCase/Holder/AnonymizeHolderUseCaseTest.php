@@ -4,6 +4,9 @@ declare(strict_types=1);
 
 namespace App\Tests\Unit\Application\UseCase\Holder;
 
+use App\Application\Port\Event\DomainEventPublisher;
+use App\Application\Port\Gateway\StorageGatewayInterface;
+use App\Application\Port\Persistence\TransactionInterface;
 use App\Application\UseCase\Holder\AnonymizeHolder\AnonymizeHolderRequest;
 use App\Application\UseCase\Holder\AnonymizeHolder\AnonymizeHolderUseCase;
 use App\Domain\Entity\Document;
@@ -11,9 +14,6 @@ use App\Domain\Entity\Holder;
 use App\Domain\Event\Holder\HolderAnonymized;
 use App\Domain\Exception\Holder\HolderNotFoundException;
 use App\Domain\Exception\Holder\InvalidHolderStatusTransitionException;
-use App\Domain\Port\Event\DomainEventPublisher;
-use App\Domain\Port\Gateway\StorageGatewayInterface;
-use App\Domain\Port\Persistence\TransactionInterface;
 use App\Domain\Port\Repository\DocumentRepositoryInterface;
 use App\Domain\Port\Repository\HolderRepositoryInterface;
 use App\Domain\Port\Service\IdValidatorInterface;
@@ -25,6 +25,7 @@ use App\Domain\ValueObject\Holder\HolderStatus;
 use App\Domain\ValueObject\Shared\Generic\BirthDate;
 use App\Domain\ValueObject\Shared\Identifier\DocumentId;
 use App\Domain\ValueObject\Shared\Identifier\HolderId;
+use App\Domain\ValueObject\Shared\Identifier\NaturalPersonId;
 use PHPUnit\Framework\TestCase;
 
 final class AnonymizeHolderUseCaseTest extends TestCase
@@ -75,9 +76,9 @@ final class AnonymizeHolderUseCaseTest extends TestCase
             'update anonymized',
             'commit',
         ], $calls);
-        self::assertSame(HolderStatus::Anonymized, $readModel->status);
-        self::assertSame(Holder::ANONYMIZED_NAME, $readModel->name->value);
-        self::assertStringEndsWith('@anonymized.invalid', $readModel->email->value);
+        self::assertSame(HolderStatus::Anonymized->value, $readModel->status);
+        self::assertSame(Holder::ANONYMIZED_NAME, $readModel->name);
+        self::assertStringEndsWith('@anonymized.invalid', $readModel->email);
     }
 
     public function testExecuteDeletesNothingWithoutAPendingErasureRequest(): void
@@ -183,6 +184,7 @@ final class AnonymizeHolderUseCaseTest extends TestCase
     {
         return Holder::create(
             HolderId::make(self::ID),
+            NaturalPersonId::make('0192f0c1-0000-7000-8000-0000000000aa'),
             HolderName::make('Jane Doe'),
             BirthDate::make('1990-07-14'),
             Email::make('jane@example.com'),

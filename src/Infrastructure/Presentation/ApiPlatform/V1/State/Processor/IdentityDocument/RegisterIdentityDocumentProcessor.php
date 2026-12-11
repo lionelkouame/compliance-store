@@ -43,11 +43,11 @@ final readonly class RegisterIdentityDocumentProcessor implements ProcessorInter
         $readModel = $useCaseResponse->readModel;
 
         return new RegisterIdentityDocumentOutput(
-            id: $readModel->id->value(),
-            type: $readModel->type->value,
-            country: $readModel->country->value,
-            number: $readModel->number->value,
-            expiresAt: (string) $readModel->expiresAt,
+            id: $readModel->id,
+            type: $readModel->type,
+            country: $readModel->country,
+            number: $readModel->number,
+            expiresAt: $readModel->expiresAt,
             createdAt: $readModel->createdAt->format(\DateTimeInterface::ATOM),
         );
     }

@@ -4,13 +4,13 @@ declare(strict_types=1);
 
 namespace App\Tests\Unit\Application\UseCase\Holder;
 
+use App\Application\Port\Event\DomainEventPublisher;
 use App\Application\UseCase\Holder\RequestHolderErasure\RequestHolderErasureRequest;
 use App\Application\UseCase\Holder\RequestHolderErasure\RequestHolderErasureUseCase;
 use App\Domain\Entity\Holder;
 use App\Domain\Event\Holder\HolderErasureRequested;
 use App\Domain\Exception\Holder\HolderNotFoundException;
 use App\Domain\Exception\Holder\InvalidHolderStatusTransitionException;
-use App\Domain\Port\Event\DomainEventPublisher;
 use App\Domain\Port\Repository\HolderRepositoryInterface;
 use App\Domain\Port\Service\IdValidatorInterface;
 use App\Domain\ValueObject\Document\Email;
@@ -18,6 +18,7 @@ use App\Domain\ValueObject\Holder\HolderName;
 use App\Domain\ValueObject\Holder\HolderStatus;
 use App\Domain\ValueObject\Shared\Generic\BirthDate;
 use App\Domain\ValueObject\Shared\Identifier\HolderId;
+use App\Domain\ValueObject\Shared\Identifier\NaturalPersonId;
 use PHPUnit\Framework\TestCase;
 
 final class RequestHolderErasureUseCaseTest extends TestCase
@@ -43,7 +44,7 @@ final class RequestHolderErasureUseCaseTest extends TestCase
 
         $readModel = $this->useCase($holders, $publisher)->execute(new RequestHolderErasureRequest(self::ID))->readModel;
 
-        self::assertSame(HolderStatus::ErasureRequested, $readModel->status);
+        self::assertSame(HolderStatus::ErasureRequested->value, $readModel->status);
         self::assertNotNull($readModel->erasureRequestedAt);
     }
 
@@ -94,6 +95,7 @@ final class RequestHolderErasureUseCaseTest extends TestCase
     {
         return Holder::create(
             HolderId::make(self::ID),
+            NaturalPersonId::make('0192f0c1-0000-7000-8000-0000000000aa'),
             HolderName::make('Jane Doe'),
             BirthDate::make('1990-07-14'),
             Email::make('jane@example.com'),

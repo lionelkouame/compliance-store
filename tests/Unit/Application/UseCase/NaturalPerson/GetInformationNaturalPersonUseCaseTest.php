@@ -35,11 +35,11 @@ final class GetInformationNaturalPersonUseCaseTest extends TestCase
             ->execute(new GetInformationNaturalPersonRequest(self::ID))
             ->readModel;
 
-        self::assertSame(self::ID, $readModel->id->value());
-        self::assertSame(Gender::Female, $readModel->gender);
-        self::assertSame('Ada', $readModel->firstName->value);
-        self::assertSame('Lovelace', $readModel->lastName->value);
-        self::assertSame('1990-12-10', (string) $readModel->birthDate);
+        self::assertSame(self::ID, $readModel->id);
+        self::assertSame(Gender::Female->value, $readModel->gender);
+        self::assertSame('Ada', $readModel->firstName);
+        self::assertSame('Lovelace', $readModel->lastName);
+        self::assertSame('1990-12-10', $readModel->birthDate);
     }
 
     public function testExecuteThrowsWhenTheNaturalPersonDoesNotExist(): void

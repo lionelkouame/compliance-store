@@ -4,12 +4,12 @@ declare(strict_types=1);
 
 namespace App\Infrastructure\Event\Symfony;
 
+use App\Application\Port\Event\DomainEventPublisher as DomainEventDispatcherInterface;
 use App\Domain\Event\DomainEvent;
-use App\Domain\Port\Event\DomainEventPublisher as DomainEventDispatcherInterface;
 use Psr\EventDispatcher\EventDispatcherInterface as PsrEventDispatcherInterface;
 
 /**
- * Adapter wiring the domain {@see DomainEventDispatcherInterface} port onto
+ * Adapter wiring the application {@see DomainEventDispatcherInterface} port onto
  * Symfony's PSR-14 event dispatcher.
  *
  * Domain events are dispatched as-is: listeners subscribe to their concrete

@@ -4,11 +4,11 @@ declare(strict_types=1);
 
 namespace App\Tests\Unit\Application\UseCase\NaturalPerson;
 
+use App\Application\Port\Service\GeneratorInterface;
 use App\Application\UseCase\NaturalPerson\CreateNaturalPerson\CreateNaturalPersonRequest;
 use App\Application\UseCase\NaturalPerson\CreateNaturalPerson\CreateNaturalPersonUseCase;
 use App\Domain\Entity\NaturalPerson;
 use App\Domain\Port\Repository\NaturalPersonRepositoryInterface;
-use App\Domain\Port\Service\GeneratorInterface;
 use App\Domain\ValueObject\NaturalPerson\Gender;
 use PHPUnit\Framework\TestCase;
 
@@ -21,8 +21,8 @@ final class CreateNaturalPersonUseCaseTest extends TestCase
         $naturalPersons = $this->createMock(NaturalPersonRepositoryInterface::class);
         $naturalPersons->expects(self::once())->method('add')->with(self::callback(
             static fn (NaturalPerson $person): bool => Gender::Female === $person->gender()
-                && 'Ada' === $person->firstName()->value
-                && 'Lovelace' === $person->lastName()->value,
+                && 'Ada' === $person->firstName()->value()
+                && 'Lovelace' === $person->lastName()->value(),
         ));
 
         $response = $this->useCase($naturalPersons)->execute(new CreateNaturalPersonRequest(
@@ -32,7 +32,7 @@ final class CreateNaturalPersonUseCaseTest extends TestCase
             gender: 'female',
         ));
 
-        self::assertSame(self::ID, $response->readModel->id->value());
+        self::assertSame(self::ID, $response->readModel->id);
     }
 
     public function testExecuteDefaultsToAnUnspecifiedGender(): void

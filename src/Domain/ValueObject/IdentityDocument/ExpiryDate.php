@@ -17,9 +17,9 @@ final readonly class ExpiryDate
 {
     private const string FORMAT = 'Y-m-d';
 
-    public \DateTimeImmutable $value;
+    private \DateTimeImmutable $value;
 
-    public function __construct(\DateTimeImmutable $value)
+    private function __construct(\DateTimeImmutable $value)
     {
         // Only the calendar day matters: normalise to midnight UTC.
         $this->value = new \DateTimeImmutable($value->format(self::FORMAT), new \DateTimeZone('UTC'));
@@ -38,6 +38,20 @@ final readonly class ExpiryDate
         }
 
         return new self($date);
+    }
+
+    /**
+     * Construit une date d'expiration à partir d'une date déjà typée
+     * (relecture depuis la persistance) ; seul le jour calendaire est conservé.
+     */
+    public static function fromDateTime(\DateTimeImmutable $value): self
+    {
+        return new self($value);
+    }
+
+    public function value(): \DateTimeImmutable
+    {
+        return $this->value;
     }
 
     /**

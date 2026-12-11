@@ -54,8 +54,8 @@ final class IdentityDocumentRepository extends ServiceEntityRepository implement
     ): ?IdentityDocument {
         return $this->findOneBy([
             'type' => $type,
-            'country' => $country->value,
-            'number' => $number->value,
+            'country' => $country->value(),
+            'number' => $number->value(),
         ]);
     }
 }

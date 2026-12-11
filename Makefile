@@ -86,7 +86,7 @@ test-db: ## Resynchronise la base et le cache de l'environnement de test
 
 ## —— Qualité 🧪 ————————————————————————————————————————————————————————————————
 deptrac: ## Vérifie le respect des couches Clean Architecture (Domain/Application/Infrastructure)
-	@$(PHP_CONT) vendor/bin/deptrac analyse --config-file=deptrac.yaml --no-interaction
+	@$(PHP_CONT) vendor/bin/deptrac analyse --config-file=deptrac.yaml --no-interaction --fail-on-uncovered
 
 phpstan: ## Analyse statique du code avec PHPStan (niveau max)
 	@$(PHP_CONT) vendor/bin/phpstan analyse --memory-limit=512M

@@ -12,6 +12,7 @@ use App\Domain\ValueObject\Holder\HolderName;
 use App\Domain\ValueObject\Holder\HolderStatus;
 use App\Domain\ValueObject\Shared\Generic\BirthDate;
 use App\Domain\ValueObject\Shared\Identifier\HolderId;
+use App\Domain\ValueObject\Shared\Identifier\NaturalPersonId;
 use PHPUnit\Framework\TestCase;
 
 final class HolderTest extends TestCase
@@ -41,7 +42,7 @@ final class HolderTest extends TestCase
     {
         $this->expectException(InvalidValueException::class);
 
-        new BirthDate(new \DateTimeImmutable('tomorrow', new \DateTimeZone('UTC')));
+        BirthDate::fromDateTime(new \DateTimeImmutable('tomorrow', new \DateTimeZone('UTC')));
     }
 
     public function testRequestErasureMovesAnActiveHolderToErasureRequested(): void
@@ -75,7 +76,7 @@ final class HolderTest extends TestCase
         self::assertSame(HolderStatus::Anonymized, $holder->status());
         self::assertNotNull($holder->anonymizedAt());
         self::assertSame(Holder::ANONYMIZED_NAME, (string) $holder->name());
-        self::assertSame('770e8400-e29b-41d4-a716-446655440111@anonymized.invalid', $holder->email()->value);
+        self::assertSame('770e8400-e29b-41d4-a716-446655440111@anonymized.invalid', $holder->email()->value());
         // Généralisée au 1er janvier : l'âge reste exploitable, la date exacte disparaît.
         self::assertSame('1990-01-01', (string) $holder->birthDate());
     }
@@ -100,9 +101,10 @@ final class HolderTest extends TestCase
     {
         return Holder::create(
             id: HolderId::make('770e8400-e29b-41d4-a716-446655440111'),
-            name: new HolderName('Ada Lovelace'),
-            birthDate: new BirthDate(new \DateTimeImmutable($birthDate, new \DateTimeZone('UTC'))),
-            email: new Email('ada@example.com'),
+            naturalPersonId: NaturalPersonId::make('0192f0c1-0000-7000-8000-0000000000aa'),
+            name: HolderName::make('Ada Lovelace'),
+            birthDate: BirthDate::fromDateTime(new \DateTimeImmutable($birthDate, new \DateTimeZone('UTC'))),
+            email: Email::make('ada@example.com'),
             consentCollectedAt: $consentCollectedAt,
         );
     }

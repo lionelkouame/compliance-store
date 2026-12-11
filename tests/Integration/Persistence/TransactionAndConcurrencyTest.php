@@ -4,11 +4,11 @@ declare(strict_types=1);
 
 namespace App\Tests\Integration\Persistence;
 
+use App\Application\Port\Persistence\TransactionInterface;
 use App\Domain\Entity\Holder;
 use App\Domain\Entity\StorageSpace;
 use App\Domain\Exception\Holder\InvalidHolderStatusTransitionException;
 use App\Domain\Exception\StorageSpace\InvalidStorageSpaceStatusTransitionException;
-use App\Domain\Port\Persistence\TransactionInterface;
 use App\Domain\Port\Repository\HolderRepositoryInterface;
 use App\Domain\Port\Repository\StorageSpaceRepositoryInterface;
 use App\Domain\ValueObject\Document\Email;
@@ -16,8 +16,10 @@ use App\Domain\ValueObject\Holder\HolderName;
 use App\Domain\ValueObject\Holder\HolderStatus;
 use App\Domain\ValueObject\Shared\Generic\BirthDate;
 use App\Domain\ValueObject\Shared\Identifier\HolderId;
+use App\Domain\ValueObject\Shared\Identifier\NaturalPersonId;
 use App\Domain\ValueObject\Shared\Identifier\StorageSpaceId;
 use App\Domain\ValueObject\StorageSpace\StorageSpaceCode;
+use App\Domain\ValueObject\StorageSpace\StorageSpaceDescription;
 use App\Domain\ValueObject\StorageSpace\StorageSpaceName;
 use App\Domain\ValueObject\StorageSpace\StorageSpaceStatus;
 use Doctrine\ORM\EntityManagerInterface;
@@ -76,6 +78,7 @@ final class TransactionAndConcurrencyTest extends KernelTestCase
         $holders = self::getContainer()->get(HolderRepositoryInterface::class);
         $holder = Holder::create(
             HolderId::make(Uuid::v7()->toRfc4122()),
+            NaturalPersonId::make(Uuid::v7()->toRfc4122()),
             HolderName::make('Jane Doe'),
             BirthDate::make('1990-07-14'),
             Email::make('jane.concurrency@example.com'),
@@ -109,15 +112,16 @@ final class TransactionAndConcurrencyTest extends KernelTestCase
         } catch (InvalidStorageSpaceStatusTransitionException) {
         }
 
-        self::assertSame(StorageSpaceStatus::Inactive, $storageSpaces->getById($storageSpace->id)->status);
+        self::assertSame(StorageSpaceStatus::Inactive, $storageSpaces->getById($storageSpace->id())->status());
     }
 
     private function storageSpace(string $code): StorageSpace
     {
         return StorageSpace::create(
-            id: StorageSpaceId::fromString(Uuid::v7()->toRfc4122()),
-            code: new StorageSpaceCode($code),
-            name: new StorageSpaceName('EU West'),
+            id: StorageSpaceId::make(Uuid::v7()->toRfc4122()),
+            code: StorageSpaceCode::make($code),
+            name: StorageSpaceName::make('EU West'),
+            description: StorageSpaceDescription::make('Primary storage space'),
         );
     }
 }

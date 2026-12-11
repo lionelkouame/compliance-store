@@ -20,6 +20,6 @@ final class StorageSpaceCodeAlreadyExistsException extends AlreadyExistException
      */
     public static function withCode(StorageSpaceCode $code): self
     {
-        return new self(\sprintf('A storage space with code "%s" already exists.', $code->value));
+        return new self(\sprintf('A storage space with code "%s" already exists.', $code->value()));
     }
 }

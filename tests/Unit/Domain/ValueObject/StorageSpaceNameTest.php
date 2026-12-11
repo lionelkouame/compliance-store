@@ -12,20 +12,20 @@ final class StorageSpaceNameTest extends TestCase
 {
     public function testAcceptsANonEmptyName(): void
     {
-        $name = new StorageSpaceName('EU West Primary');
+        $name = StorageSpaceName::make('EU West Primary');
 
-        self::assertSame('EU West Primary', $name->value);
+        self::assertSame('EU West Primary', $name->value());
     }
 
     public function testRejectsAnEmptyName(): void
     {
         $this->expectException(InvalidValueException::class);
-        new StorageSpaceName('   ');
+        StorageSpaceName::make('   ');
     }
 
     public function testRejectsANameLongerThan255Characters(): void
     {
         $this->expectException(InvalidValueException::class);
-        new StorageSpaceName(str_repeat('a', 256));
+        StorageSpaceName::make(str_repeat('a', 256));
     }
 }

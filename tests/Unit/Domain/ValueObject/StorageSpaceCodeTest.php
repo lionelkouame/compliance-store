@@ -13,16 +13,16 @@ final class StorageSpaceCodeTest extends TestCase
 {
     public function testAcceptsAValidCode(): void
     {
-        $code = new StorageSpaceCode('EU-WEST_1');
+        $code = StorageSpaceCode::make('EU-WEST_1');
 
-        self::assertSame('EU-WEST_1', $code->value);
+        self::assertSame('EU-WEST_1', $code->value());
     }
 
     #[DataProvider('invalidCodeProvider')]
     public function testRejectsAnInvalidCode(string $invalid): void
     {
         $this->expectException(InvalidValueException::class);
-        new StorageSpaceCode($invalid);
+        StorageSpaceCode::make($invalid);
     }
 
     /**
@@ -39,7 +39,7 @@ final class StorageSpaceCodeTest extends TestCase
 
     public function testEqualsComparesValue(): void
     {
-        self::assertTrue((new StorageSpaceCode('EU-WEST-1'))->equals(new StorageSpaceCode('EU-WEST-1')));
-        self::assertFalse((new StorageSpaceCode('EU-WEST-1'))->equals(new StorageSpaceCode('EU-WEST-2')));
+        self::assertTrue((StorageSpaceCode::make('EU-WEST-1'))->equals(StorageSpaceCode::make('EU-WEST-1')));
+        self::assertFalse((StorageSpaceCode::make('EU-WEST-1'))->equals(StorageSpaceCode::make('EU-WEST-2')));
     }
 }

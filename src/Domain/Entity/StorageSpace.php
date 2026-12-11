@@ -13,13 +13,13 @@ use App\Domain\ValueObject\StorageSpace\StorageSpaceStatus;
 
 final readonly class StorageSpace
 {
-    public function __construct(
-        public StorageSpaceId $id,
-        public StorageSpaceCode $code,
-        public StorageSpaceName $name,
-        public StorageSpaceDescription $description,
-        public StorageSpaceStatus $status,
-        public \DateTimeImmutable $createdAt,
+    private function __construct(
+        private StorageSpaceId $id,
+        private StorageSpaceCode $code,
+        private StorageSpaceName $name,
+        private StorageSpaceDescription $description,
+        private StorageSpaceStatus $status,
+        private \DateTimeImmutable $createdAt,
     ) {}
 
     public static function create(
@@ -55,8 +55,39 @@ final readonly class StorageSpace
             id: $this->id,
             code: $this->code,
             name: $this->name,
+            description: $this->description,
             status: $status,
             createdAt: $this->createdAt,
         );
+    }
+
+    public function id(): StorageSpaceId
+    {
+        return $this->id;
+    }
+
+    public function code(): StorageSpaceCode
+    {
+        return $this->code;
+    }
+
+    public function name(): StorageSpaceName
+    {
+        return $this->name;
+    }
+
+    public function description(): StorageSpaceDescription
+    {
+        return $this->description;
+    }
+
+    public function status(): StorageSpaceStatus
+    {
+        return $this->status;
+    }
+
+    public function createdAt(): \DateTimeImmutable
+    {
+        return $this->createdAt;
     }
 }
