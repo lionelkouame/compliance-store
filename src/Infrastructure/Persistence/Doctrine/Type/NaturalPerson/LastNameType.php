@@ -14,7 +14,7 @@ final class LastNameType extends StringType
 
     public function convertToPHPValue(mixed $value, AbstractPlatform $platform): ?LastName
     {
-        return \is_string($value) ? new LastName($value) : null;
+        return \is_string($value) ? LastName::make($value) : null;
     }
 
     public function convertToDatabaseValue(mixed $value, AbstractPlatform $platform): ?string
@@ -23,6 +23,6 @@ final class LastNameType extends StringType
             return null;
         }
 
-        return $value instanceof LastName ? $value->value : (\is_string($value) ? $value : null);
+        return $value instanceof LastName ? $value->value() : (\is_string($value) ? $value : null);
     }
 }

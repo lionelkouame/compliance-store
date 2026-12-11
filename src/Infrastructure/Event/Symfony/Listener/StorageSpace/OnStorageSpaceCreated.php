@@ -25,8 +25,8 @@ final readonly class OnStorageSpaceCreated
     public function onStorageSpaceCreated(StorageSpaceCreated $event): void
     {
         $this->logger->info('Storage space created', [
-            'storageSpaceId' => $event->storageSpaceId()->value,
-            'code' => $event->code()->value,
+            'storageSpaceId' => $event->storageSpaceId()->value(),
+            'code' => $event->code()->value(),
             'occurredAt' => $event->occurredAt()->format(\DateTimeInterface::ATOM),
         ]);
     }

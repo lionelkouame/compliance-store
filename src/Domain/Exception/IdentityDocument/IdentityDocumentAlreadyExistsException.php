@@ -24,7 +24,7 @@ final class IdentityDocumentAlreadyExistsException extends AlreadyExistException
         return new self(\sprintf(
             'A %s issued by %s with this number already exists.',
             $type->value,
-            $country->value,
+            $country->value(),
         ));
     }
 }

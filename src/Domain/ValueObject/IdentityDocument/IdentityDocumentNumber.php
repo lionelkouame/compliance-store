@@ -15,8 +15,8 @@ final readonly class IdentityDocumentNumber
     /**
      * @throws InvalidValueException when the number is not 1 to 20 uppercase alphanumeric characters
      */
-    public function __construct(
-        public string $value,
+    private function __construct(
+        private string $value,
     ) {
         if (1 !== preg_match('/^[A-Z0-9]{1,20}$/', $this->value)) {
             throw new InvalidValueException('An identity document number must be 1 to 20 uppercase alphanumeric characters.');
@@ -31,5 +31,18 @@ final readonly class IdentityDocumentNumber
     public function __toString(): string
     {
         return $this->value;
+    }
+
+    public function value(): string
+    {
+        return $this->value;
+    }
+
+    /**
+     * @throws InvalidValueException when the number is not 1 to 20 uppercase alphanumeric characters
+     */
+    public static function make(string $value): self
+    {
+        return new self($value);
     }
 }

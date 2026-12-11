@@ -13,16 +13,16 @@ final class CountryCodeTest extends TestCase
 {
     public function testAcceptsAValidCode(): void
     {
-        $code = new CountryCode('FRA');
+        $code = CountryCode::make('FRA');
 
-        self::assertSame('FRA', $code->value);
+        self::assertSame('FRA', $code->value());
     }
 
     #[DataProvider('invalidCodeProvider')]
     public function testRejectsAnInvalidCode(string $invalid): void
     {
         $this->expectException(InvalidValueException::class);
-        new CountryCode($invalid);
+        CountryCode::make($invalid);
     }
 
     /**
@@ -39,7 +39,7 @@ final class CountryCodeTest extends TestCase
 
     public function testEqualsComparesValue(): void
     {
-        self::assertTrue((new CountryCode('FRA'))->equals(new CountryCode('FRA')));
-        self::assertFalse((new CountryCode('FRA'))->equals(new CountryCode('DEU')));
+        self::assertTrue((CountryCode::make('FRA'))->equals(CountryCode::make('FRA')));
+        self::assertFalse((CountryCode::make('FRA'))->equals(CountryCode::make('DEU')));
     }
 }

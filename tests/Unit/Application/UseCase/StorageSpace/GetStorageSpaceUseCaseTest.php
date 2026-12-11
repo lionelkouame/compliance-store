@@ -25,10 +25,10 @@ final class GetStorageSpaceUseCaseTest extends TestCase
     {
         $storageSpaces = $this->createStub(StorageSpaceRepositoryInterface::class);
         $storageSpaces->method('getById')->willReturn(StorageSpace::create(
-            id: StorageSpaceId::fromString(self::ID),
-            code: new StorageSpaceCode('EU-WEST-1'),
-            name: new StorageSpaceName('EU West Primary'),
-            description: new StorageSpaceDescription('Primary storage space'),
+            id: StorageSpaceId::make(self::ID),
+            code: StorageSpaceCode::make('EU-WEST-1'),
+            name: StorageSpaceName::make('EU West Primary'),
+            description: StorageSpaceDescription::make('Primary storage space'),
         ));
 
         $readModel = $this->useCase($storageSpaces, validId: true)

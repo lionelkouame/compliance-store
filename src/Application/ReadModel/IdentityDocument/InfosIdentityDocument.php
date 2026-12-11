@@ -27,8 +27,8 @@ final readonly class InfosIdentityDocument
         return new self(
             id: $identityDocument->id()->value(),
             type: $identityDocument->type()->value,
-            country: $identityDocument->country()->value,
-            number: $identityDocument->number()->value,
+            country: $identityDocument->country()->value(),
+            number: $identityDocument->number()->value(),
             expiresAt: (string) $identityDocument->expiresAt(),
             createdAt: $identityDocument->createdAt(),
         );

@@ -32,7 +32,7 @@ final readonly class ChangeStorageSpaceStatusUseCase
             throw new StorageSpaceNotFoundException();
         }
 
-        $storageSpace = $this->storageSpaces->getById(StorageSpaceId::fromString($request->id));
+        $storageSpace = $this->storageSpaces->getById(StorageSpaceId::make($request->id));
 
         $updated = $storageSpace->withStatus(StorageSpaceStatus::fromString($request->status));
 

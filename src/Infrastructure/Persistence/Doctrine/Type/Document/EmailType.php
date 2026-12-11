@@ -14,7 +14,7 @@ final class EmailType extends StringType
 
     public function convertToPHPValue(mixed $value, AbstractPlatform $platform): ?Email
     {
-        return \is_string($value) ?  new Email($value) : null;
+        return \is_string($value) ?  Email::make($value) : null;
     }
 
     public function convertToDatabaseValue(mixed $value, AbstractPlatform $platform): ?string
@@ -23,6 +23,6 @@ final class EmailType extends StringType
             return null;
         }
 
-        return $value instanceof Email ? $value->value : (\is_string($value) ? $value : null);
+        return $value instanceof Email ? $value->value() : (\is_string($value) ? $value : null);
     }
 }

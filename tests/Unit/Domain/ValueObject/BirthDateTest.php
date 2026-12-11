@@ -16,7 +16,7 @@ final class BirthDateTest extends TestCase
         $birthDate = BirthDate::make('1990-02-28');
 
         self::assertSame('1990-02-28', (string) $birthDate);
-        self::assertSame('00:00:00', $birthDate->value->format('H:i:s'));
+        self::assertSame('00:00:00', $birthDate->value()->format('H:i:s'));
     }
 
     public function testItAcceptsALeapDay(): void

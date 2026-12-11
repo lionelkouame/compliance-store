@@ -15,9 +15,9 @@ final class SodiumCipherTest extends TestCase
 
         $envelope = $gateway->encrypt('sensitive document content');
 
-        self::assertNotSame('sensitive document content', $envelope->payload->ciphertext);
+        self::assertNotSame('sensitive document content', $envelope->payload()->value());
 
-        $plaintext = $gateway->decrypt($envelope->payload, $envelope->wrappedDataKey);
+        $plaintext = $gateway->decrypt($envelope->payload(), $envelope->wrappedDataKey());
 
         self::assertSame('sensitive document content', $plaintext);
     }
@@ -29,7 +29,7 @@ final class SodiumCipherTest extends TestCase
         $otherGateway = new SodiumCipher(random_bytes(\SODIUM_CRYPTO_SECRETBOX_KEYBYTES));
 
         $this->expectException(\RuntimeException::class);
-        $otherGateway->decrypt($envelope->payload, $envelope->wrappedDataKey);
+        $otherGateway->decrypt($envelope->payload(), $envelope->wrappedDataKey());
     }
 
     public function testConstructorRejectsAMasterKeyWithTheWrongLength(): void

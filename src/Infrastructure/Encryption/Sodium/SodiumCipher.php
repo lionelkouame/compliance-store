@@ -38,7 +38,7 @@ final readonly class SodiumCipher implements CipherGatewayInterface
 
         sodium_memzero($dataKey);
 
-        return new EncryptionEnvelope(
+        return EncryptionEnvelope::make(
             payload: EncryptedPayload::make($ciphertext), // @phpstan-ignore missingType.checkedException (sodium never returns an empty ciphertext)
             wrappedDataKey: WrappedDataKey::make($encryptedDataKey), // @phpstan-ignore missingType.checkedException (nonce + MAC are never empty)
         );

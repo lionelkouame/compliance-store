@@ -61,7 +61,7 @@ final class StorageSpaceRepository extends ServiceEntityRepository implements St
             'UPDATE storage_space SET status = :status WHERE id = :id AND status = :expectedStatus',
             [
                 'status' => $storageSpace->status()->value,
-                'id' => $storageSpace->id()->value,
+                'id' => $storageSpace->id()->value(),
                 'expectedStatus' => $expectedStatus->value,
             ],
         );
@@ -78,12 +78,12 @@ final class StorageSpaceRepository extends ServiceEntityRepository implements St
      */
     public function getById(StorageSpaceId $id): StorageSpace
     {
-        return $this->find($id->value) ?? throw StorageSpaceNotFoundException::withId($id);
+        return $this->find($id->value()) ?? throw StorageSpaceNotFoundException::withId($id);
     }
 
     public function findByCode(StorageSpaceCode $code): ?StorageSpace
     {
-        return $this->findOneBy(['code' => $code->value]);
+        return $this->findOneBy(['code' => $code->value()]);
     }
 
     public function findAll(): array

@@ -41,14 +41,14 @@ final readonly class DocumentVault
             id: DocumentId::make($this->idGenerator->generate()),
             holderId: $holderId,
             fileHash: FileHash::make($content),
-            wrappedDataKey: $envelope->wrappedDataKey,
+            wrappedDataKey: $envelope->wrappedDataKey(),
         );
 
         // Le stockage objet et la base ne partagent pas de transaction : le contenu
         // est écrit d'abord, puis supprimé si l'écriture en base échoue, pour ne
         // jamais laisser de blob chiffré orphelin (review finding M5). L'ordre
         // inverse serait pire : une ligne en base pointant vers aucun contenu.
-        $this->storage->store($document->id(), $envelope->payload->value());
+        $this->storage->store($document->id(), $envelope->payload()->value());
 
         try {
             $this->documents->add($document);

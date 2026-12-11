@@ -16,7 +16,7 @@ final class ExpiryDateTest extends TestCase
         $expiryDate = ExpiryDate::make('2035-01-31');
 
         self::assertSame('2035-01-31', (string) $expiryDate);
-        self::assertSame('00:00:00 UTC', $expiryDate->value->format('H:i:s e'));
+        self::assertSame('00:00:00 UTC', $expiryDate->value()->format('H:i:s e'));
     }
 
     public function testAPastDateIsAValidExpiryDate(): void
@@ -53,9 +53,9 @@ final class ExpiryDateTest extends TestCase
 
     public function testTheConstructorDropsTheTimeOfDay(): void
     {
-        $expiryDate = new ExpiryDate(new \DateTimeImmutable('2035-01-31 18:30:00', new \DateTimeZone('UTC')));
+        $expiryDate = ExpiryDate::fromDateTime(new \DateTimeImmutable('2035-01-31 18:30:00', new \DateTimeZone('UTC')));
 
         self::assertTrue($expiryDate->equals(ExpiryDate::make('2035-01-31')));
-        self::assertSame('00:00:00', $expiryDate->value->format('H:i:s'));
+        self::assertSame('00:00:00', $expiryDate->value()->format('H:i:s'));
     }
 }

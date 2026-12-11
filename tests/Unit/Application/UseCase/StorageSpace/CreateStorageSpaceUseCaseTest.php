@@ -35,8 +35,8 @@ final class CreateStorageSpaceUseCaseTest extends TestCase
             ->method('publish')
             ->with(self::callback(
                 static fn (object $event): bool => $event instanceof StorageSpaceCreated
-                    && '660e8400-e29b-41d4-a716-446655440000' === $event->storageSpaceId()->value
-                    && 'EU-WEST-1' === $event->code()->value,
+                    && '660e8400-e29b-41d4-a716-446655440000' === $event->storageSpaceId()->value()
+                    && 'EU-WEST-1' === $event->code()->value(),
             ));
 
         $useCase = new CreateStorageSpaceUseCase(
@@ -60,10 +60,10 @@ final class CreateStorageSpaceUseCaseTest extends TestCase
     public function testExecuteRejectsADuplicateCode(): void
     {
         $existing = StorageSpace::create(
-            id: StorageSpaceId::fromString('660e8400-e29b-41d4-a716-446655440000'),
-            code: new StorageSpaceCode('EU-WEST-1'),
-            name: new StorageSpaceName('EU West Primary'),
-            description: new StorageSpaceDescription('Primary storage space'),
+            id: StorageSpaceId::make('660e8400-e29b-41d4-a716-446655440000'),
+            code: StorageSpaceCode::make('EU-WEST-1'),
+            name: StorageSpaceName::make('EU West Primary'),
+            description: StorageSpaceDescription::make('Primary storage space'),
         );
 
         $storageSpaces = $this->createMock(StorageSpaceRepositoryInterface::class);

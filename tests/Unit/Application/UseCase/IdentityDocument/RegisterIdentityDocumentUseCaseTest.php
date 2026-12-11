@@ -43,8 +43,8 @@ final class RegisterIdentityDocumentUseCaseTest extends TestCase
         $existing = IdentityDocument::create(
             id: IdentityDocumentId::make(self::ID),
             type: IdentityDocumentType::Passport,
-            country: new CountryCode('FRA'),
-            number: new IdentityDocumentNumber('18AB12345'),
+            country: CountryCode::make('FRA'),
+            number: IdentityDocumentNumber::make('18AB12345'),
             expiresAt: ExpiryDate::make('2035-01-31'),
         );
 

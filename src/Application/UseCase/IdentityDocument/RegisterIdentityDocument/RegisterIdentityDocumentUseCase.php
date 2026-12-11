@@ -32,8 +32,8 @@ final readonly class RegisterIdentityDocumentUseCase
     public function execute(RegisterIdentityDocumentRequest $request): RegisterIdentityDocumentResponse
     {
         $type = IdentityDocumentType::fromString($request->type);
-        $country = new CountryCode($request->country);
-        $number = new IdentityDocumentNumber($request->number);
+        $country = CountryCode::make($request->country);
+        $number = IdentityDocumentNumber::make($request->number);
 
         if (null !== $this->identityDocuments->findByNumber($type, $country, $number)) {
             throw IdentityDocumentAlreadyExistsException::withType($type, $country);

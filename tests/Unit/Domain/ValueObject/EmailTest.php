@@ -13,7 +13,7 @@ final class EmailTest extends TestCase
 {
     public function testItAcceptsAValidEmail(): void
     {
-        self::assertSame('jane.doe@example.com', Email::make('jane.doe@example.com')->value);
+        self::assertSame('jane.doe@example.com', Email::make('jane.doe@example.com')->value());
     }
 
     /**

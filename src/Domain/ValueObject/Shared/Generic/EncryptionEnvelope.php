@@ -12,8 +12,23 @@ use App\Domain\ValueObject\Document\WrappedDataKey;
  */
 final readonly class EncryptionEnvelope
 {
-    public function __construct(
-        public EncryptedPayload $payload,
-        public WrappedDataKey $wrappedDataKey,
+    private function __construct(
+        private EncryptedPayload $payload,
+        private WrappedDataKey $wrappedDataKey,
     ) {}
+
+    public static function make(EncryptedPayload $payload, WrappedDataKey $wrappedDataKey): self
+    {
+        return new self($payload, $wrappedDataKey);
+    }
+
+    public function payload(): EncryptedPayload
+    {
+        return $this->payload;
+    }
+
+    public function wrappedDataKey(): WrappedDataKey
+    {
+        return $this->wrappedDataKey;
+    }
 }
