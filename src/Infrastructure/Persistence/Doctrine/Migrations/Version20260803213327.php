@@ -39,11 +39,8 @@ final class Version20260803213327 extends AbstractMigration
         $this->addSql('CREATE UNIQUE INDEX UNIQ_D6A868BD3217BFAF ON holder (natural_person_id)');
         $this->addSql('CREATE UNIQUE INDEX UNIQ_D6A868BDE7927C74 ON holder (email)');
 
-        // Opérateur.
-        $this->addSql('CREATE TABLE operator (natural_person_id VARCHAR(255) NOT NULL, label VARCHAR(255) NOT NULL, id VARCHAR(36) NOT NULL, PRIMARY KEY (id))');
-
         // Document chiffré (ADR 0002) : la clé de stockage est dérivée de l'id (ADR 0009), elle n'est pas persistée.
-        $this->addSql('CREATE TABLE document (holder_id VARCHAR(36) NOT NULL, file_hash VARCHAR(64) NOT NULL, wrapped_data_key BYTEA NOT NULL, created_at TIMESTAMP(0) WITHOUT TIME ZONE NOT NULL, status_document VARCHAR(255) NOT NULL, id VARCHAR(36) NOT NULL, PRIMARY KEY (id))');
+        $this->addSql('CREATE TABLE document (holder_id VARCHAR(36) NOT NULL, file_hash VARCHAR(64) NOT NULL, wrapped_data_key BYTEA NOT NULL, created_at TIMESTAMP(0) WITHOUT TIME ZONE NOT NULL, id VARCHAR(36) NOT NULL, PRIMARY KEY (id))');
         $this->addSql('CREATE INDEX idx_document_holder_id ON document (holder_id)');
 
         // Pièce d'identité : unique par (type, pays, numéro).
@@ -61,7 +58,6 @@ final class Version20260803213327 extends AbstractMigration
         $this->addSql('DROP TABLE storage_space');
         $this->addSql('DROP TABLE identity_document');
         $this->addSql('DROP TABLE document');
-        $this->addSql('DROP TABLE operator');
         $this->addSql('DROP TABLE holder');
         $this->addSql('DROP TABLE natural_person');
     }
